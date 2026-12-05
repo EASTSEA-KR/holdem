@@ -403,7 +403,7 @@ function newGame(){
   const n = Math.min(7, Math.max(3, +$('n').value));
   const sb = Math.max(1, Math.floor(+$('sb').value)), bb = Math.max(sb, Math.floor(+$('bb').value)), chips = Math.max(bb * 2, Math.floor(+$('chips').value));
   SET = {n, sb, bb, chips, delay: +$('speed').value, learn: $('learn').checked,
-         inc: Math.max(0, Math.floor(*$('sbInc').value || 0)), cycle: +$('incCycle').value, ratio: bb / sb, moves: 0, orbits: 0};
+         inc: Math.max(0, Math.floor(+$('sbInc').value || 0)), cycle: +$('incCycle').value, ratio: bb / sb, moves: 0, orbits: 0};
   const names = shuffle(['민준','서연','도윤','하은','지호','수아','현우']);
   const keys = ['TAG','LAG','ROCK','STATION','BAL'];
   const players = [{name:'나', isHuman:true, style:'BAL'}];
