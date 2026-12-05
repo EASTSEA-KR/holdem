@@ -85,7 +85,7 @@
   #bNext{width:100%;max-width:560px;min-height:38px;margin:0;font-weight:bold;background:#c2c2c2;border:1px solid #555}
 
   /* ===== 모바일: 한 화면에 고정, 가운데 영역만 스크롤 ===== */
-  @media (max-width: 820px){
+  @media (max-width: 820px){sb
     html,body{height:100%}
     body{margin:0;padding:6px 6px 0;font-size:13px;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
     input,select,button{font-size:15px}
@@ -131,7 +131,7 @@
   <label>시작 칩 <input id="chips" type="number" value="2500" min="10"></label>
   <label>SB <input id="sb" type="number" value="1" min="1"></label>
   <label>BB <input id="bb" type="number" value="2" min="2"></label>
-  <label>SB 증가 <input id="sbInc" type="number" value="1" min="0"></label>
+  <label>블라인드 증가(배수) <input id="sbInc" type="number" value="2" min="0"></label>
   <label>증가 주기 <select id="incCycle"><option value="1">1바퀴</option><option value="2" selected>2바퀴</option><option value="3">3바퀴</option></select></label>
   <label>속도 <select id="speed"><option value="300">빠름</option><option value="900" selected>보통</option><option value="1800">느림</option></select></label>
   <label>카드UI <select id="view"><option value="text">흑백문자</option><option value="symbol" selected>특수문자</option><option value="card">그림문자</option></select></label>
@@ -403,7 +403,7 @@ function newGame(){
   const n = Math.min(7, Math.max(3, +$('n').value));
   const sb = Math.max(1, Math.floor(+$('sb').value)), bb = Math.max(sb, Math.floor(+$('bb').value)), chips = Math.max(bb * 2, Math.floor(+$('chips').value));
   SET = {n, sb, bb, chips, delay: +$('speed').value, learn: $('learn').checked,
-         inc: Math.max(0, Math.floor(+$('sbInc').value || 0)), cycle: +$('incCycle').value, ratio: bb / sb, moves: 0, orbits: 0};
+         inc: Math.max(0, Math.floor(+$('sbInc').value || 0)), cycle: *$('incCycle').value, ratio: bb / sb, moves: 0, orbits: 0};
   const names = shuffle(['민준','서연','도윤','하은','지호','수아','현우']);
   const keys = ['TAG','LAG','ROCK','STATION','BAL'];
   const players = [{name:'나', isHuman:true, style:'BAL'}];
