@@ -431,7 +431,7 @@ function startHand(){
     if (++SET.moves >= aliveN){
       SET.moves = 0;
       if (++SET.orbits >= SET.cycle){
-        SET.orbits = 0; SET.sb += SET.inc; SET.bb += Math.round(SET.inc * SET.ratio);
+        SET.orbits = 0; SET.sb = Math.round(SET.sb * SET.inc); SET.bb = Math.round(SET.bb * SET.inc);
         log(`▲ 블라인드 상승 → ${SET.sb}/${SET.bb} (딜러 ${SET.cycle}바퀴 완료)`, 'blind');
       }
     }
