@@ -557,7 +557,8 @@ function decide(p, st, det, eqGiven){
   const R = (action, to, extra) => ({action, to, detail: why.concat(extra ? [extra] : []).join('\n')});
   if (G.street === 'preflop'){
     const chen = chenScore(p.hole), adj = {early:2, middle:1, late:0, blind:.5}[pc];
-    const playTh = st.play + adj, raiseTh = st.raise + adj * .5, r = G.streetRaises;
+    const LOOSE = 1.5;   // 클수록 봇이 더 많은 핸드로 참여·레이즈 (0이면 기존과 동일)
+    const playTh = st.play + adj - LOOSE, raiseTh = st.raise + adj * .5 - LOOSE, r = G.streetRaises;
     why.push(`${cardsStr(p.hole)} = ${handType(p.hole)}, 첸 점수 ${chen}(${chenTier(chen)})`);
     why.push(`${p.pos} 기준선: 참여 ${playTh} / 레이즈 ${raiseTh}`);
     if (r === 0){
@@ -569,7 +570,10 @@ function decide(p, st, det, eqGiven){
       if (!det && pc === 'late' && limpers === 0 && Math.random() < st.bluff * 2.5) return R('raise', BB * 2.5, '스틸 시도: 앞 사람이 모두 폴드했고 뒤에 블라인드만 남아, 약한 핸드라도 레이즈로 블라인드를 빼앗으려 함');
       return R('fold', 0, `기준 미달 → 폴드 (이 포지션에서 이 핸드로 들어가면 장기적으로 손해)`);
     }
-    const need3 = raiseTh + 2.5 + 2 * (r - 1), needCall = playTh + 1 + 1.5 * (r - 1);
+    const sizeBB = G.currentBet / BB;                                   // 상대 레이즈가 몇 BB인지
+    const sizePenalty = Math.min(6, Math.max(0, sizeBB - 4) * 0.4);     // 4BB 넘게 키우면 기준 상승 (상한 6)
+    const need3 = raiseTh + 2.5 + 2 * (r - 1);
+    const needCall = playTh - 1 + 1.5 * (r - 1) + sizePenalty - (p.pos === 'BB' ? 1.5 : 0);
     why.push(`앞에서 레이즈 ${r}회 → 리레이즈 기준 ${need3} / 콜 기준 ${needCall} (레이즈가 나오면 상대 핸드가 강하다고 보고 기준을 올림)`);
     if (chen >= need3) return R('raise', G.currentBet * 3, `리레이즈(${r === 1 ? '3벳' : (r + 2) + '벳'}): 매우 강한 핸드로 팟을 키운다`);
     if (chen >= needCall) return R('call', 0, '레이즈를 받아도 충분히 싸울 만한 핸드 → 콜');
