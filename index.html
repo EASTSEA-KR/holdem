@@ -911,16 +911,19 @@ function render(){
     [['상태', ''], ['카드', VIEW === 'card' ? (mob ? '4.6em' : '7.4em') : '8ch']]);
   let h = '<colgroup>' + cols.map(c => `<col${c[1] ? ` style="width:${c[1]}"` : ''}>`).join('') + '</colgroup><tr>' + cols.map(c => `<th>${c[0]}</th>`).join('') + '</tr>';
   const shortAct = t => (t || '').replace('레이즈 → ', '레이즈 ').replace(' (올인)', '↑');
+  const rankName = s => catOf(s) === 8 && ((s >> 16) & 15) === 14 ? '로열 플러시' : CAT[catOf(s)];
   P().forEach((p, i) => {
     const show = p.isHuman || SET.learn || (G.revealed && !p.folded) || (showAll);
     const won = G.street === 'done' && ((G.won && G.won[i]) || 0) - p.totalBet > 0;
     const sd = G.street === 'done' && G.showdown && !p.folded && !p.out && p.score != null;
-    const status = sd ? `<b>${G.solo?.has(i) ? 'WIN' : G.split?.has(i) ? 'DRAW' : 'LOSE'}</b> ${catOf(p.score) === 8 && ((p.score >> 16) & 15) === 14 ? '로열 플러시' : CAT[catOf(p.score)]}` : won ? '<b>WIN</b>' : p.out ? '탈락' : p.folded ? '폴드' : p.allIn ? '올인' : esc(shortAct(p.lastAction));
+    const rk = (!p.out && p.hole.length && show) ? rankName(evaluate(p.hole.concat(G.board))) : '';   // 카드가 보이는 사람만 족보 표시
+    const stat = sd ? `<b>${G.solo?.has(i) ? 'WIN' : G.split?.has(i) ? 'DRAW' : 'LOSE'}</b>` : won ? '<b>WIN</b>' : p.out ? '탈락' : p.folded ? '폴드' : p.allIn ? '올인' : esc(shortAct(p.lastAction));
+    const status = rk ? `${rk}<br>${stat}` : stat;
     const pos = p.out ? '' : (p.posLabel && p.pos === 'SB' && i === G.dealer ? 'BTN/SB' : p.pos);
     h += `<tr class="${i === G.actor ? 'act' : ''} ${p.folded || p.out ? 'dim' : ''}"><td>${i === G.actor ? '▶' : ''}${i === G.dealer && !p.out ? 'D' : ''}</td><td>${p.name}${pos ? `<small>(${pos})</small>` : ''}</td>`
       + (mob ? '' : `<td>${p.isHuman ? '-' : STYLES[p.style].name}</td>`)
       + `<td>${p.chips}</td><td>${betCell(p, i)}</td>` + (mob ? '' : `<td>${p.totalBet || ''}</td>`)
-      + `<td${sd ? ' class="sd"' : ''}>${status}</td><td>${p.out || !p.hole.length ? '' : `<span class="cards">${fmt(VIEW === 'card' ? (show ? cardsStr(p.hole) : HIDDEN).replace(' ', '') : (show ? cardsStr(p.hole) : HIDDEN))}</span>`}</td></tr>`;
+      + `<td${rk ? ' class="sd"' : ''}>${status}</td><td>${p.out || !p.hole.length ? '' : `<span class="cards">${fmt(VIEW === 'card' ? (show ? cardsStr(p.hole) : HIDDEN).replace(' ', '') : (show ? cardsStr(p.hole) : HIDDEN))}</span>`}</td></tr>`;
   });
   $('tbl').innerHTML = h;
   $('info').textContent = `핸드 #${G.handNo} · ${STREET_KO[G.street]} · 팟 ${potTotal()} · 현재 베팅 ${G.currentBet} · 최소 레이즈 폭 ${G.minRaise} · 블라인드 ${SET.sb}/${SET.bb}` + (SET.inc ? ` (상승까지 약 ${Math.max(1, (SET.cycle - SET.orbits) * P().filter(p => !p.out).length - SET.moves)}핸드)` : '');
