@@ -190,7 +190,10 @@ function fmtCard(c){
   if (c === 'b') return VIEW === 'card' ? '<span class="cd">\u{1F0A0}</span>' : '??';
   c = +c; const r = c >> 2, s = c & 3, red = s === 1 || s === 3;
   if (VIEW === 'symbol') return `<span class="${red ? 'red' : 'k'}">${SYM[s]}${rn(r)}</span>`;
-  if (VIEW === 'card'){ const off = ...; return `<span class="cd ${red ? 'red' : 'k'}" title="${SUITS[s]}${rn(r)}">${...}</span>`; }
+  if (VIEW === 'card'){
+    const off = r === 14 ? 1 : r === 11 ? 11 : r === 12 ? 13 : r === 13 ? 14 : r;
+    return `<span class="cd ${red ? 'red' : 'k'}" title="${SUITS[s]}${rn(r)}">${String.fromCodePoint(UNI_BASE[s] + off)}</span>`;
+  }
   return `<span class="k">${SUITS[s]}${rn(r)}</span>`;
 }
 const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
