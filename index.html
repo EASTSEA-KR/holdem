@@ -426,7 +426,7 @@ function startHand(){
   P().forEach(p => { if (p.chips <= 0) p.out = true; });
   if (P()[0].out){ log('당신의 칩이 모두 소진되었습니다. [새 게임 시작]으로 다시 도전하세요.', 'win'); endGame('패배 — 칩 소진'); G.street = 'done'; render(); showNext(false); return; }
   if (P().filter(p => !p.out).length === 1){ log('🏆 모든 상대를 탈락시켰습니다!', 'win'); endGame('우승'); G.street = 'done'; render(); showNext(false); return; }
-  G.handNo++; G.showdown = false; G.won = {}; if ($('logMode').value === 'hand') refreshLog(); G.token++; G.winners = new Set(); G.revealed = false; G.cache = {}; G.pfAggr = -1;
+  G.handNo++; G.showdown = false; G.won = {}; if ($('logMode').value === 'hand') refreshLog(); G.token++; G.winners = new Set(); G.solo = new Set(); G.split = new Set(); G.revealed = false; G.cache = {}; G.pfAggr = -1;
   G.dealer = nextSeat(G.dealer, p => !p.out);
   if (G.handNo > 1 && SET.inc > 0){
     const aliveN = P().filter(p => !p.out).length;
@@ -816,13 +816,20 @@ function showdown(){
   const cont = live();
   cont.forEach(p => { const b = best5(p.hole.concat(G.board)); p.score = b.score; p.best = b.cards; log(`${B(p.name)}: ${cardsStr(p.hole)} → ${describe(p.score)}  [베스트 5장: ${cardsStr(p.best)}]`, 'act'); });
   G.revealed = true; G.showdown = true;
-  const pots = buildPots();
+  let pots = buildPots();
+  const lastPot = pots[pots.length - 1];
+  if (pots.length > 1 && lastPot.elig.length === 1){
+    const w = lastPot.elig[0], k = P().indexOf(w);
+    w.chips += lastPot.amt; G.won[k] = (G.won[k] || 0) + lastPot.amt;   // G.winners에는 넣지 않음
+    log(`${B(w.name)}: 아무도 맞받지 못한 베팅 ${lastPot.amt}을 돌려받음`, 'sys');
+    pots = pots.slice(0, -1);
+  }
   pots.forEach((pt, i) => {
     const top = Math.max(...pt.elig.map(p => p.score));
     const winners = pt.elig.filter(p => p.score === top);
     winners.sort((a, b) => ((P().indexOf(a) - G.dealer + N()) % N()) - ((P().indexOf(b) - G.dealer + N()) % N()));
     const share = Math.floor(pt.amt / winners.length); let rem = pt.amt - share * winners.length;
-    winners.forEach(w => { const g = share + (rem > 0 ? 1 : 0), k = P().indexOf(w); w.chips += g; rem--; G.winners.add(k); G.won[k] = (G.won[k] || 0) + g; });
+    winners.forEach(w => { const g = share + (rem > 0 ? 1 : 0), k = P().indexOf(w); w.chips += g; rem--; G.winners.add(k); G.won[k] = (G.won[k] || 0) + g; (winners.length > 1 ? G.split : G.solo).add(k);});
     const name = pots.length === 1 ? '팟' : i === 0 ? '메인 팟' : `사이드 팟 ${i}`;
     log(`${name} ${pt.amt}${pots.length > 1 ? ` (자격: ${pt.elig.map(p => p.name).join(', ')})` : ''} → ${winners.map(w => w.name).join(', ')}${winners.length > 1 ? ' 분할' : ''} 승리!`, 'win');
     const losers = pt.elig.filter(p => p.score !== top).sort((a, b) => b.score - a.score);
@@ -869,9 +876,9 @@ function render(){
   const shortAct = t => (t || '').replace('레이즈 → ', '레이즈 ').replace(' (올인)', '↑');
   P().forEach((p, i) => {
     const show = p.isHuman || SET.learn || (G.revealed && !p.folded) || (showAll);
-    const won = G.street === 'done' && G.winners && G.winners.has(i);
+    const won = G.street === 'done' && ((G.won && G.won[i]) || 0) - p.totalBet > 0;
     const sd = G.street === 'done' && G.showdown && !p.folded && !p.out && p.score != null;
-    const status = sd ? `<b>${won ? 'WIN' : 'LOSE'}</b> ${catOf(p.score) === 8 && ((p.score >> 16) & 15) === 14 ? '로열 플러시' : CAT[catOf(p.score)]}` : won ? '<b>WIN</b>' : p.out ? '탈락' : p.folded ? '폴드' : p.allIn ? '올인' : esc(shortAct(p.lastAction));
+    const status = sd ? `<b>${G.solo?.has(i) ? 'WIN' : G.split?.has(i) ? 'DRAW' : 'LOSE'}</b> ${catOf(p.score) === 8 && ((p.score >> 16) & 15) === 14 ? '로열 플러시' : CAT[catOf(p.score)]}` : won ? '<b>WIN</b>' : p.out ? '탈락' : p.folded ? '폴드' : p.allIn ? '올인' : esc(shortAct(p.lastAction));
     const pos = p.out ? '' : (p.posLabel && p.pos === 'SB' && i === G.dealer ? 'BTN/SB' : p.pos);
     h += `<tr class="${i === G.actor ? 'act' : ''} ${p.folded || p.out ? 'dim' : ''}"><td>${i === G.actor ? '▶' : ''}${i === G.dealer && !p.out ? 'D' : ''}</td><td>${p.name}${pos ? `<small>(${pos})</small>` : ''}</td>`
       + (mob ? '' : `<td>${p.isHuman ? '-' : STYLES[p.style].name}</td>`)
