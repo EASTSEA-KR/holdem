@@ -139,6 +139,8 @@
   <label>블라인드 증가(배수) <input id="sbInc" type="number" value="2" min="0"></label>
   <label>증가 주기 <select id="incCycle"><option value="1">1바퀴</option><option value="2" selected>2바퀴</option><option value="3">3바퀴</option></select></label>
   <label>속도 <select id="speed"><option value="300">빠름</option><option value="900" selected>보통</option><option value="1800">느림</option></select></label>
+  <label>코치 강도 <select id="coachLv"><option value="1">안전</option><option value="2">신중</option><option value="3" selected>표준</option><option value="4">적극</option><option value="5">공격</option></select></label>
+  <label>AI 강도 <select id="aiLv"><option value="1">입문</option><option value="2">초급</option><option value="3" selected>중급</option><option value="4">고급</option><option value="5">고수</option></select></label>
   <label>카드UI <select id="view"><option value="text">흑백문자</option><option value="symbol" selected>특수문자</option><option value="card">그림문자</option></select></label>
   <label>로그 <select id="logMode"><option value="hand" selected>단판</option><option value="all">전체</option></select></label>
   <button id="start">새 게임 시작</button>
@@ -354,6 +356,26 @@ function handType(h){
   return (suited ? '수티드' : '오프수트') + (gap === 0 ? ' 커넥터' : gap === 1 ? ' 원갭 커넥터' : '') + (a >= 10 && b >= 10 ? ' (브로드웨이)' : '');
 }
 
+/* ================= 강도 단계 ================= */
+// loose: 프리플랍 기준선을 낮추는 정도(클수록 많은 핸드로 참여) / margin: 콜에 요구하는 승률 여유분(음수면 느슨하게 콜)
+// bluff: 블러프 빈도 배수 / iters: 봇의 승률 계산 횟수(적을수록 부정확)
+const LV = {
+  coach: [
+    {name:'안전', loose:0,    margin:.03,  bluff:1, iters:500},
+    {name:'신중', loose:.75,  margin:.015, bluff:1, iters:500},
+    {name:'표준', loose:1.5,  margin:0,    bluff:1, iters:500},
+    {name:'적극', loose:2.25, margin:-.015,bluff:1, iters:500},
+    {name:'공격', loose:3,    margin:-.03, bluff:1, iters:500}
+  ],
+  ai: [
+    {name:'입문', loose:3.5, margin:-.06, bluff:.3,  iters:100},
+    {name:'초급', loose:2.5, margin:-.03, bluff:.6,  iters:250},
+    {name:'중급', loose:1.5, margin:0,    bluff:1,   iters:500},
+    {name:'고급', loose:1.0, margin:.01,  bluff:1.3, iters:800},
+    {name:'고수', loose:.5,  margin:.02,  bluff:1.6, iters:1200}
+  ]
+};
+
 /* ================= 플레이어 성향 ================= */
 const STYLES = {
   TAG:     {name:'타이트-공격형', play:8,   raise:10,  bluff:.08, aggr:.5,  margin:.02,  betRel:1.5,  raiseRel:2.0, desc:'좋은 핸드만 골라 공격적으로 친다'},
@@ -413,7 +435,7 @@ function rerenderAll(){
 function newGame(){
   const n = Math.min(7, Math.max(3, +$('n').value));
   const sb = Math.max(1, Math.floor(+$('sb').value)), bb = Math.max(sb, Math.floor(+$('bb').value)), chips = Math.max(bb * 2, Math.floor(+$('chips').value));
-  SET = {n, sb, bb, chips, delay: +$('speed').value, learn: $('learn').checked,
+  SET = {n, sb, bb, chips, delay: +$('speed').value, coach: +$('coachLv').value, ai: +$('aiLv').value, learn: $('learn').checked,
          inc: Math.max(0, Math.floor(+$('sbInc').value || 0)), cycle: +$('incCycle').value, ratio: bb / sb, moves: 0, orbits: 0};
   const names = shuffle(['민준','서연','도윤','하은','지호','수아','현우']);
   const keys = ['TAG','LAG','ROCK','STATION','BAL'];
@@ -551,13 +573,15 @@ function texture(b){
 }
 
 /* ================= 판단 로직 (봇 & 코치 공용) ================= */
-function decide(p, st, det, eqGiven){
+function decide(p, st, det, eqGiven, lv){
+  lv = lv || LV.ai[2];
+  st = {...st, margin: st.margin + lv.margin, bluff: st.bluff * lv.bluff};   // 강도 반영
   const toCall = G.currentBet - p.bet, pot = potTotal(), po = toCall > 0 ? toCall / (pot + toCall) : 0;
   const pc = posClass(p.pos), why = [], BB = SET.bb;
   const R = (action, to, extra) => ({action, to, detail: why.concat(extra ? [extra] : []).join('\n')});
   if (G.street === 'preflop'){
     const chen = chenScore(p.hole), adj = {early:2, middle:1, late:0, blind:.5}[pc];
-    const LOOSE = 1.5;   // 클수록 봇이 더 많은 핸드로 참여·레이즈 (0이면 기존과 동일)
+    const LOOSE = lv.loose;
     const playTh = st.play + adj - LOOSE, raiseTh = st.raise + adj * .5 - LOOSE, r = G.streetRaises;
     why.push(`${cardsStr(p.hole)} = ${handType(p.hole)}, 첸 점수 ${chen}(${chenTier(chen)})`);
     why.push(`${p.pos} 기준선: 참여 ${playTh} / 레이즈 ${raiseTh}`);
@@ -582,7 +606,7 @@ function decide(p, st, det, eqGiven){
     return R('fold', 0, '레이즈를 상대로 싸우기엔 약함 → 폴드');
   }
   const opp = P().filter(q => q !== p && !q.folded && !q.out).length;
-  const eq = eqGiven != null ? eqGiven : equity(p.hole, G.board, opp, det ? 1500 : 500);
+  const eq = eqGiven != null ? eqGiven : equity(p.hole, G.board, opp, det ? 1500 : lv.iters);
   const r = G.streetRaises, disc = toCall > 0 ? Math.min(.35, .1 * r) : 0, eqA = eq * (1 - disc), rel = eqA * (opp + 1);
   const cur = evaluate(p.hole.concat(G.board));
   const o = G.board.length < 5 ? outsCalc(p.hole, G.board) : null, outs = o ? o.pureTotal : 0;
@@ -661,7 +685,7 @@ function publicExplain(p, action, potBefore, toCall, to){
 }
 function botAct(idx){
   const p = P()[idx], st = STYLES[p.style];
-  const d = legalize(p, decide(p, st, false));
+  const d = legalize(p, decide(p, st, false, null, LV.ai[SET.ai - 1]));
   const potBefore = potTotal(), toCall = G.currentBet - p.bet;
   act(idx, d.action, d.to);
   log(`${B(p.name)} [${p.pos}] : ${p.lastAction}`, 'act');
@@ -689,7 +713,7 @@ function getAnalysis(){
 function prepareHumanTurn(){
   const me = P()[0], A = getAnalysis();
   const toCall = G.currentBet - me.bet, pot = potTotal();
-  const rec = legalize(me, decide(me, STYLES.BAL, true, G.street === 'preflop' ? null : A.eq));
+  const rec = legalize(me, decide(me, STYLES.BAL, true, G.street === 'preflop' ? null : A.eq, LV.coach[SET.coach - 1]));
   G.turnCtx = {eq: A.eq, opp: A.opp, toCall, pot, po: toCall > 0 ? toCall / (pot + toCall) : 0, rec, recLabel: actLabel(me, rec), chen: chenScore(me.hole), street: G.street};
   const minTo = Math.min(G.currentBet + G.minRaise, me.bet + me.chips);
   $('amt').value = rnd(minTo) > me.bet + me.chips ? me.bet + me.chips : Math.max(minTo, rnd(minTo));
