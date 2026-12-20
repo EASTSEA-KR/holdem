@@ -124,6 +124,16 @@
     #actToggle{min-height:30px;font-size:13px}
     #learnLbl{font-size:13px}
   }
+ 
+  /* PC: 화면 높이에 딱 맞추고, 넘치는 부분은 각 영역 안에서 스크롤 */
+  @media (min-width: 821px){
+    body{margin:0;padding:12px;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+    #topbar,.panel{flex:none}
+    .grid{flex:1;min-height:0;grid-template-rows:auto auto auto minmax(0,1fr)}
+    #secLog{display:flex;flex-direction:column;min-height:0;margin-bottom:0}
+    #log{flex:1;height:auto;min-height:0}
+    #secAna{min-height:0;overflow-y:auto;margin-bottom:0}
+  }
 </style>
 </head>
 <body>
