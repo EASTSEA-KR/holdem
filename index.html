@@ -34,11 +34,11 @@
 
   .grid{display:grid;grid-template-columns:minmax(560px,1.1fr) 1fr;gap:0 4px;
         grid-template-areas:"table log" "board log" "act log" "ana log";grid-template-rows:auto auto auto 1fr}
-  #actBar{display:flex;align-items:center;gap:8px;max-width:560px;margin:0 0 6px}
+  #actBar{display:flex;align-items:center;gap:4px;max-width:560px;margin:0 0 4px}
   #actToggle{flex:1;min-width:0;margin:0;padding:4px;background:#eee;border:1px solid #bbb;font-size:12px;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;}
   body.act-closed #betgrid{display:none !important}
   body.act-closed #actBar{margin-bottom:0}
-  body.act-closed #bNext{margin-top:6px}
+  body.act-closed #bNext{margin-top:4px}
   #secTable{grid-area:table} #secBoard{grid-area:board} #secAct{grid-area:act}
   #secAna{grid-area:ana} #secLog{grid-area:log} .tabs{grid-area:tabs;display:none}
   .tblwrap{overflow-x:auto}
@@ -108,14 +108,14 @@
     .grid{flex:1;min-height:0;display:flex;flex-direction:column}
     section{padding:3px;margin-bottom:3px}
     #secTable,#secBoard,.tabs{flex:none}
-    #secTable{order:1} #secBoard{order:2;padding:4px} .tabs{order:3}
+    #secTable{order:1} #secBoard{order:2;padding:3px} .tabs{order:3}
     #secTable h3,#secBoard h3,#secAna h3,#secLog h3,#secAct h3{display:none}
-    #info{font-size:11px;margin-bottom:4px}
+    #info{font-size:11px;margin-bottom:3px}
     td,th{padding:1px 4px;font-size:12px;line-height:1.3}
     :root{--card:24px}
-    #secTable{padding:4px 6px}
+    #secTable{padding:3px}
     #board{font-size:20px;text-align:center}
-    .tabs{display:flex;gap:0;margin-bottom:6px}
+    .tabs{display:flex;gap:0;margin-bottom:3px}
     .tabs button{flex:1;margin:0;padding:9px;border:1px solid #999;background:#f4f4f4}
     .tabs button.on{background:#dcdcdc;color:#111;font-weight:bold;border-color:#888}
     .pane{order:4;display:none;flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-bottom:6px}
@@ -134,7 +134,7 @@
  
   /* PC: 화면 높이에 딱 맞추고, 넘치는 부분은 각 영역 안에서 스크롤 */
   @media (min-width: 821px){
-    body{margin:0;padding:6px;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+    body{margin:0;padding:4px;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
     #topbar,.panel{flex:none}
     .grid{flex:1;min-height:0;grid-template-rows:auto auto auto minmax(0,1fr)}
     #secLog{display:flex;flex-direction:column;min-height:0;margin-bottom:0}
