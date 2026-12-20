@@ -906,9 +906,9 @@ function render(){
   const me = P()[0], showAll = G.street === 'done';
   const mob = isMobile();
   // 열 너비를 고정해서 진행 중에 표가 흔들리지 않게 함 (상태 열이 남는 폭을 사용)
-  const cols = [['', '3.2ch'], ['이름', '12.5ch']].concat(mob ? [] : [['성향', '15ch']],
+  const cols = [['', '3.2ch'], ['이름', '']].concat(mob ? [] : [['성향', '']],
     [['칩', '6ch'], ['베팅', '6ch']], mob ? [] : [['투입', '7ch']],
-    [['상태', ''], ['카드', VIEW === 'card' ? (mob ? '4.6em' : '7.4em') : '8ch']]);
+    [['상태', '15ch'], ['카드', VIEW === 'card' ? (mob ? '4.6em' : '7.4em') : '8ch']]);
   let h = '<colgroup>' + cols.map(c => `<col${c[1] ? ` style="width:${c[1]}"` : ''}>`).join('') + '</colgroup><tr>' + cols.map(c => `<th>${c[0]}</th>`).join('') + '</tr>';
   const shortAct = t => (t || '').replace('레이즈 → ', '레이즈 ').replace(' (올인)', '↑');
   const rankName = s => catOf(s) === 8 && ((s >> 16) & 15) === 14 ? '로열 플러시' : CAT[catOf(s)];
@@ -923,7 +923,7 @@ function render(){
     h += `<tr class="${i === G.actor ? 'act' : ''} ${p.folded || p.out ? 'dim' : ''}"><td>${i === G.actor ? '▶' : ''}${i === G.dealer && !p.out ? 'D' : ''}</td><td>${p.name}${pos ? `<small>(${pos})</small>` : ''}</td>`
       + (mob ? '' : `<td>${p.isHuman ? '-' : STYLES[p.style].name}</td>`)
       + `<td>${p.chips}</td><td>${betCell(p, i)}</td>` + (mob ? '' : `<td>${p.totalBet || ''}</td>`)
-      + `<td${rk ? ' class="sd"' : ''}>${status}</td><td>${p.out || !p.hole.length ? '' : `<span class="cards">${fmt(VIEW === 'card' ? (show ? cardsStr(p.hole) : HIDDEN).replace(' ', '') : (show ? cardsStr(p.hole) : HIDDEN))}</span>`}</td></tr>`;
+      + `<td class="sd">${status}</td><td>${p.out || !p.hole.length ? '' : `<span class="cards">${fmt(VIEW === 'card' ? (show ? cardsStr(p.hole) : HIDDEN).replace(' ', '') : (show ? cardsStr(p.hole) : HIDDEN))}</span>`}</td></tr>`;
   });
   $('tbl').innerHTML = h;
   $('info').textContent = `핸드 #${G.handNo} · ${STREET_KO[G.street]} · 팟 ${potTotal()} · 현재 베팅 ${G.currentBet} · 최소 레이즈 폭 ${G.minRaise} · 블라인드 ${SET.sb}/${SET.bb}` + (SET.inc ? ` (상승까지 약 ${Math.max(1, (SET.cycle - SET.orbits) * P().filter(p => !p.out).length - SET.moves)}핸드)` : '');
