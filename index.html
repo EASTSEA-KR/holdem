@@ -15,6 +15,7 @@
   input[type=number]{width:80px}
   button{padding:3px 10px;margin:2px}
   button:disabled{opacity:.45}
+  input[type=checkbox]{margin:0}
 
   /* 상단 바: 게임 설정 / 족보 보기 */
   #topbar{display:flex;justify-content:space-between;border:1px solid #999;margin-bottom:4px;background:#fafafa}
@@ -23,10 +24,10 @@
   #topbar{align-items:center}
   #topbar button{background:none;border:0;font-weight:bold;padding:4px 5px;margin:0;cursor:pointer;font-size:14px}
   .panel{border:1px solid #999;border-top:0;padding:4px;margin-bottom:4px}
-  #setPanel{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+  #setPanel{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
   #setPanel label{white-space:nowrap}
-  .sgroups{display:flex;flex-wrap:wrap;gap:6px 8px}
-  .sg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:3px 8px;border:1px solid #ccc;background:#fafafa}
+  .sgroups{display:flex;flex-wrap:wrap;gap:4px}
+  .sg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:3px 6px;border:1px solid #ccc;background:#fafafa}
   .sg > b{font-size:12px;color:#555}
   #keepLbl{display:flex;align-items:center;gap:4px;cursor:pointer}
   #start{margin:0;padding:5px 24px;font-weight:bold;background:#c2c2c2;border:1px solid #555;color:#111}
@@ -118,7 +119,7 @@
     .tabs{display:flex;gap:0;margin-bottom:3px}
     .tabs button{flex:1;margin:0;padding:9px;border:1px solid #999;background:#f4f4f4}
     .tabs button.on{background:#dcdcdc;color:#111;font-weight:bold;border-color:#888}
-    .pane{order:4;display:none;flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-bottom:6px}
+    .pane{order:4;display:none;flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-bottom:3px}
     .pane.on{display:block}
     #log{height:auto;min-height:0;overflow:visible;border:0;padding:0;font-size:12px}
     #ana{font-size:12px}
@@ -127,9 +128,10 @@
     .betgrid{max-width:none}
     .betgrid button,.betgrid input{min-height:44px;font-size:16px}
     #bNext{max-width:none;min-height:46px;font-size:16px}
-    #actBar{max-width:none}
+    #actBar{max-width:none;margin-bottom:3px}
     #actToggle{min-height:30px;font-size:13px}
     #learnLbl{font-size:13px}
+    body.act-closed #bNext{margin-top:3px}
   }
  
   /* PC: 화면 높이에 딱 맞추고, 넘치는 부분은 각 영역 안에서 스크롤 */
