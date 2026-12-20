@@ -23,8 +23,13 @@
   #topbar{align-items:center}
   #topbar button{background:none;border:0;font-weight:bold;padding:4px 5px;margin:0;cursor:pointer;font-size:14px}
   .panel{border:1px solid #999;border-top:0;padding:4px;margin-bottom:4px}
-  #setPanel{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+  #setPanel{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
   #setPanel label{white-space:nowrap}
+  .sgroups{display:flex;flex-wrap:wrap;gap:6px 8px}
+  .sg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:3px 8px;border:1px solid #ccc;background:#fafafa}
+  .sg > b{font-size:12px;color:#555}
+  #keepLbl{display:flex;align-items:center;gap:4px;cursor:pointer}
+  #start{margin:0;padding:5px 24px;font-weight:bold;background:#c2c2c2;border:1px solid #555;color:#111}
   #rankPanel pre{font-size:13px}
 
   .grid{display:grid;grid-template-columns:minmax(560px,1.1fr) 1fr;gap:0 4px;
@@ -94,6 +99,8 @@
     body{margin:0;padding:3px 3px 0;font-size:13px;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
     input,select,button{font-size:15px}
     #setPanel input[type=number]{width:70px}
+    .sgroups,.sg{width:100%}
+    #start{align-self:stretch;min-height:44px;font-size:16px}
     #topbar,.panel{flex:none}
     #topbar{margin-bottom:3px} #topbar.open{margin-bottom:0}
     .panel{max-height:40vh;overflow-y:auto;margin-bottom:3px;padding:3px}
@@ -115,7 +122,7 @@
     .pane.on{display:block}
     #log{height:auto;min-height:0;overflow:visible;border:0;padding:0;font-size:12px}
     #ana{font-size:12px}
-    #secAct{order:5;flex:none;margin:0 -6px;border:0;border-top:2px solid #222;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+    #secAct{order:5;flex:none;margin:0 -3px;border:0;border-top:2px solid #222;padding:3px 3px calc(3px + env(safe-area-inset-bottom))}
     #turnmsg{font-size:12px}
     .betgrid{max-width:none}
     .betgrid button,.betgrid input{min-height:44px;font-size:16px}
@@ -142,17 +149,28 @@
   <button id="tgRank">족보 보기 ◀</button>
 </div>
 <div id="setPanel" class="panel">
-  <label>인원 <select id="n"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></label>
-  <label>시작 칩 <input id="chips" type="number" value="2500" min="10"></label>
-  <label>SB <input id="sb" type="number" value="1" min="1"></label>
-  <label>BB <input id="bb" type="number" value="2" min="2"></label>
-  <label>블라인드 증가(배수) <input id="sbInc" type="number" value="2" min="0"></label>
-  <label>증가 주기 <select id="incCycle"><option value="1">1바퀴</option><option value="2" selected>2바퀴</option><option value="3">3바퀴</option></select></label>
-  <label>속도 <select id="speed"><option value="300">빠름</option><option value="900" selected>보통</option><option value="1800">느림</option></select></label>
-  <label>코치 강도 <select id="coachLv"><option value="1">안전</option><option value="2">신중</option><option value="3" selected>표준</option><option value="4">적극</option><option value="5">공격</option></select></label>
-  <label>AI 강도 <select id="aiLv"><option value="1">입문</option><option value="2">초급</option><option value="3" selected>중급</option><option value="4">고급</option><option value="5">고수</option></select></label>
-  <label>카드UI <select id="view"><option value="text">흑백문자</option><option value="symbol" selected>특수문자</option><option value="card">그림문자</option></select></label>
-  <label>로그 <select id="logMode"><option value="hand" selected>단판</option><option value="all">전체</option></select></label>
+  <div class="sgroups">
+    <div class="sg"><b>게임</b>
+      <label>인원 <select id="n"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></label>
+      <label>시작 칩 <input id="chips" type="number" value="2500" min="10"></label>
+      <label>속도 <select id="speed"><option value="300">빠름</option><option value="900" selected>보통</option><option value="1800">느림</option></select></label>
+    </div>
+    <div class="sg"><b>블라인드</b>
+      <label>SB <input id="sb" type="number" value="1" min="1"></label>
+      <label>BB <input id="bb" type="number" value="2" min="2"></label>
+      <label>증가 배수 <input id="sbInc" type="number" value="2" min="0"></label>
+      <label>증가 주기 <select id="incCycle"><option value="1">1바퀴</option><option value="2" selected>2바퀴</option><option value="3">3바퀴</option></select></label>
+    </div>
+    <div class="sg"><b>난이도</b>
+      <label>코치 강도 <select id="coachLv"><option value="1">안전</option><option value="2">신중</option><option value="3" selected>표준</option><option value="4">적극</option><option value="5">공격</option></select></label>
+      <label>AI 강도 <select id="aiLv"><option value="1">입문</option><option value="2">초급</option><option value="3" selected>중급</option><option value="4">고급</option><option value="5">고수</option></select></label>
+    </div>
+    <div class="sg"><b>화면</b>
+      <label>카드UI <select id="view"><option value="text">흑백문자</option><option value="symbol" selected>특수문자</option><option value="card">그림문자</option></select></label>
+      <label>로그 <select id="logMode"><option value="hand" selected>단판</option><option value="all">전체</option></select></label>
+    </div>
+  </div>
+  <label id="keepLbl"><input id="keepSet" type="checkbox"> 다음에도 이 설정 사용하기</label>
   <button id="start">새 게임 시작</button>
 </div>
 <div id="rankPanel" class="panel" style="display:none"><pre id="rankText"></pre></div>
@@ -453,7 +471,7 @@ function newGame(){
   for (let i = 0; i < n - 1; i++) players.push({name: names[i], isHuman:false, style: keys[Math.floor(Math.random() * keys.length)]});
   players.forEach(p => Object.assign(p, {chips, hole:[], folded:false, allIn:false, out:false, bet:0, totalBet:0, acted:false, pos:'', decisions:[], lastAction:''}));
   if (G){ G.token++; if (!G.ended) endGame('중단 — 새 게임을 시작함'); }
-  if (isMobile()) openPanel(null);
+  openPanel(null);
   gameNo++;
   G = {players, dealer: Math.floor(Math.random() * n), handNo: 0, token: 0, board: [], street: 'done', currentBet: 0, minRaise: bb, streetRaises: 0, actor: -1, toAct: 0, cache: {}, revealed: false, pfAggr: -1};
   log(`■■■ 게임 #${gameNo} 시작 ■■■`, 'game');
@@ -963,6 +981,32 @@ function quick(kind){
 $('start').onclick = newGame;
 $('logMode').onchange = refreshLog;
 $('view').onchange = () => { VIEW = $('view').value; rerenderAll(); };
+// 설정 저장/복원: "다음에도 이 설정 사용하기"
+const PREF_IDS = ['n','chips','sb','bb','sbInc','incCycle','speed','coachLv','aiLv','view','logMode'];
+function saveSettings(){
+  try{
+    if ($('keepSet').checked){
+      const o = {}; PREF_IDS.forEach(id => o[id] = $(id).value);
+      localStorage.setItem('holdemSettings', JSON.stringify(o));
+    } else localStorage.removeItem('holdemSettings');
+  }catch(e){}
+}
+function loadSettings(){
+  try{
+    const o = JSON.parse(localStorage.getItem('holdemSettings') || 'null');
+    if (!o) return;
+    PREF_IDS.forEach(id => {
+      if (o[id] == null) return;
+      const el = $(id), d = el.value;
+      el.value = o[id];
+      if (el.value !== String(o[id])) el.value = d;   // 목록에 없는 값이면 기본값 유지
+    });
+    $('keepSet').checked = true;
+  }catch(e){}
+}
+$('setPanel').addEventListener('change', saveSettings);
+$('start').addEventListener('click', saveSettings);
+loadSettings();
 VIEW = $('view').value;
 // 탭별 스크롤 위치를 기억했다가 복원 (숨겨진 상자는 위치를 잃어버리므로)
 const tabState = {ana: {top: 0}, log: {top: 0, atBottom: true}};
