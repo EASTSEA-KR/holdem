@@ -936,7 +936,7 @@ function render(){
       + `<td class="sd">${status}</td><td>${p.out || !p.hole.length ? '' : `<span class="cards">${fmt(VIEW === 'card' ? (show ? cardsStr(p.hole) : HIDDEN).replace(' ', '') : (show ? cardsStr(p.hole) : HIDDEN))}</span>`}</td></tr>`;
   });
   $('tbl').innerHTML = h;
-  $('info').textContent = `핸드 #${G.handNo}, ${STREET_KO[G.street]}, 팟 ${potTotal()}, 베팅 ${G.currentBet}, 레이즈 폭 ${G.minRaise}, 블라인드 ${SET.sb}/${SET.bb}` + (SET.inc ? ` (약 ${Math.max(1, (SET.cycle - SET.orbits) * P().filter(p => !p.out).length - SET.moves)}핸드)` : '');
+  $('info').textContent = `핸드 #${G.handNo}, ${STREET_KO[G.street]}, 팟 ${potTotal()}, 베팅 ${G.currentBet}, 레이즈 폭 ${G.minRaise}, 블라인드 ${SET.sb}/${SET.bb}` + (SET.inc ? ` (약 ${Math.max(1, (SET.cycle - SET.orbits) * P().filter(p => !p.out).length - SET.moves)}핸드 남음)` : '');
   $('board').innerHTML = G.board.length ? fmt(VIEW === 'card' ? G.board.map(cs).join('') : cardsStr(G.board)) : '<span class="empty">(아직 공개된 카드 없음)</span>';
   const myTurn = G.actor === 0 && G.street !== 'done';
   ['bFold','bCall','bRaise','qMin','qHalf','qPot','qAll','amt'].forEach(id => $(id).disabled = !myTurn);
