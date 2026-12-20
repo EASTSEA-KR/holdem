@@ -9,28 +9,28 @@
 <style>
   *{box-sizing:border-box}
   body{font-family:Consolas,"D2Coding","Malgun Gothic",monospace;font-size:14px;margin:12px;color:#111;background:#fff}
-  h3{font-size:14px;margin:0 0 6px}
-  section{border:1px solid #999;padding:8px;margin-bottom:8px}
+  h3{font-size:14px;margin:0 0 3px}
+  section{border:1px solid #999;padding:4px;margin-bottom:4px}
   input,select,button{font-family:inherit;font-size:13px}
   input[type=number]{width:80px}
   button{padding:3px 10px;margin:2px}
   button:disabled{opacity:.45}
 
   /* 상단 바: 게임 설정 / 족보 보기 */
-  #topbar{display:flex;justify-content:space-between;border:1px solid #999;margin-bottom:8px;background:#fafafa}
+  #topbar{display:flex;justify-content:space-between;border:1px solid #999;margin-bottom:4px;background:#fafafa}
   #topbar.open{margin-bottom:0}
   #learnLbl{display:flex;align-items:center;gap:4px;font-weight:bold;white-space:nowrap;cursor:pointer}
   #topbar{align-items:center}
-  #topbar button{background:none;border:0;font-weight:bold;padding:8px 10px;margin:0;cursor:pointer;font-size:14px}
-  .panel{border:1px solid #999;border-top:0;padding:8px;margin-bottom:8px}
+  #topbar button{background:none;border:0;font-weight:bold;padding:4px 5px;margin:0;cursor:pointer;font-size:14px}
+  .panel{border:1px solid #999;border-top:0;padding:4px;margin-bottom:4px}
   #setPanel{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
   #setPanel label{white-space:nowrap}
   #rankPanel pre{font-size:13px}
 
-  .grid{display:grid;grid-template-columns:minmax(560px,1.1fr) 1fr;gap:0 8px;
+  .grid{display:grid;grid-template-columns:minmax(560px,1.1fr) 1fr;gap:0 4px;
         grid-template-areas:"table log" "board log" "act log" "ana log";grid-template-rows:auto auto auto 1fr}
   #actBar{display:flex;align-items:center;gap:8px;max-width:560px;margin:0 0 6px}
-  #actToggle{flex:1;min-width:0;margin:0;padding:4px;background:#eee;border:1px solid #bbb;font-size:12px;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #actToggle{flex:1;min-width:0;margin:0;padding:4px;background:#eee;border:1px solid #bbb;font-size:12px;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;}
   body.act-closed #betgrid{display:none !important}
   body.act-closed #actBar{margin-bottom:0}
   body.act-closed #bNext{margin-top:6px}
@@ -59,7 +59,7 @@
   .win{font-weight:bold}
   .blind{font-weight:bold;text-align:center;border:1px dashed #555;padding:2px;margin:4px 0 !important}
   .rev{color:#333;padding-left:1ch}
-  #turnmsg{min-height:1.4em;margin-top:4px}
+  #turnmsg{display:none}   /* 메시지 저장소로만 사용, 화면 표시는 접기 버튼 줄에서 */
   .red{color:#d00}
   tr.dim .red{color:#e3a3a3}
   #log .k{color:#111}
@@ -91,15 +91,15 @@
   /* ===== 모바일: 한 화면에 고정, 가운데 영역만 스크롤 ===== */
   @media (max-width: 820px){
     html,body{height:100%}
-    body{margin:0;padding:6px 6px 0;font-size:13px;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+    body{margin:0;padding:3px 3px 0;font-size:13px;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
     input,select,button{font-size:15px}
     #setPanel input[type=number]{width:70px}
     #topbar,.panel{flex:none}
-    #topbar{margin-bottom:6px} #topbar.open{margin-bottom:0}
-    .panel{max-height:40vh;overflow-y:auto;margin-bottom:6px;padding:6px}
+    #topbar{margin-bottom:3px} #topbar.open{margin-bottom:0}
+    .panel{max-height:40vh;overflow-y:auto;margin-bottom:3px;padding:3px}
     #rankPanel pre{font-size:12px}
     .grid{flex:1;min-height:0;display:flex;flex-direction:column}
-    section{padding:6px;margin-bottom:6px}
+    section{padding:3px;margin-bottom:3px}
     #secTable,#secBoard,.tabs{flex:none}
     #secTable{order:1} #secBoard{order:2;padding:4px} .tabs{order:3}
     #secTable h3,#secBoard h3,#secAna h3,#secLog h3,#secAct h3{display:none}
@@ -127,7 +127,7 @@
  
   /* PC: 화면 높이에 딱 맞추고, 넘치는 부분은 각 영역 안에서 스크롤 */
   @media (min-width: 821px){
-    body{margin:0;padding:12px;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+    body{margin:0;padding:6px;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
     #topbar,.panel{flex:none}
     .grid{flex:1;min-height:0;grid-template-rows:auto auto auto minmax(0,1fr)}
     #secLog{display:flex;flex-direction:column;min-height:0;margin-bottom:0}
@@ -727,7 +727,7 @@ function prepareHumanTurn(){
   G.turnCtx = {eq: A.eq, opp: A.opp, toCall, pot, po: toCall > 0 ? toCall / (pot + toCall) : 0, rec, recLabel: actLabel(me, rec), chen: chenScore(me.hole), street: G.street};
   const minTo = Math.min(G.currentBet + G.minRaise, me.bet + me.chips);
   $('amt').value = rnd(minTo) > me.bet + me.chips ? me.bet + me.chips : Math.max(minTo, rnd(minTo));
-  $('turnmsg').textContent = `▶ 당신 차례입니다. 콜 금액 ${Math.min(toCall, me.chips)}` + (toCall > 0 ? ` (필요 승률 ${pct(G.turnCtx.po)})` : ' (체크 가능)');
+  $('turnmsg').textContent = `▶ 내 차례 · 콜 ${Math.min(toCall, me.chips)}` + (toCall > 0 ? ` (필요 승률 ${pct(G.turnCtx.po)})` : ' (체크 가능)');
   render();
 }
 function renderAnalysis(){
@@ -947,6 +947,7 @@ function render(){
     const cr = canRaise(me); ['bRaise','qMin','qHalf','qPot','qAll','amt'].forEach(id => $(id).disabled = !cr);
   } else if (G.street !== 'done' && !me.folded && !me.out) $('turnmsg').textContent = G.actor > 0 ? `${P()[G.actor].name} 생각 중...` : '';
   else if (me.folded && G.street !== 'done') $('turnmsg').textContent = '폴드했습니다. 핸드가 끝날 때까지 관전합니다.';
+  if (G.street === 'done') $('turnmsg').textContent = '';
   if (G.street !== 'done') showNext(false);
   applyAct();
   $('tAna').textContent = myTurn && curTab === 'log' ? '내 패 분석 ● 내 차례' : '내 패 분석';
@@ -999,11 +1000,12 @@ const actOpen = {ana: true, log: false};
 function applyAct(){
   const open = actOpen[curTab];
   document.body.classList.toggle('act-closed', !open);
-  const myTurn = G && G.actor === 0 && G.street !== 'done';
-  $('actToggle').textContent = open ? '▼ 베팅 패널 접기' : '▲ 베팅 패널 열기' + (myTurn ? ' · 내 차례!' : '');
+  const msg = $('turnmsg').textContent;
+  $('actToggle').textContent = (open ? '▼ 접기' : '▲ 열기') + (msg ? ' · ' + msg : '');
 }
 $('actToggle').onclick = () => { actOpen[curTab] = !actOpen[curTab]; applyAct(); };
 applyAct();
+new MutationObserver(applyAct).observe($('turnmsg'), {childList: true, characterData: true, subtree: true});
 // 족보 순위표 (보기 모드에 맞춰 카드 표시)
 function renderRanks(){
   const c = (r, su) => r * 4 + 'SDCH'.indexOf(su);
