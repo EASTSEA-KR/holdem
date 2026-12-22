@@ -54,6 +54,9 @@
   tr.dim td{color:#999}
   #board{font-size:20px;letter-spacing:2px}
   pre{white-space:pre-wrap;margin:0;font-family:inherit}
+  #introBox{margin:0 0 6px;font-size:13px}
+  #introBox summary{cursor:pointer;font-weight:bold;color:#333}
+  #introBox[open] summary{margin-bottom:4px}
   #log{height:calc(100vh - 150px);min-height:400px;overflow-y:auto}
   #log div{white-space:pre-wrap;margin:1px 0}
   #log div:not(.why):not(.secret):not(.rev){margin-top:1.1em}
@@ -167,7 +170,9 @@
   <button id="tgRank">족보 보기 ◀</button>
 </div>
 <div id="setPanel" class="panel">
-  <p id="introTxt" style="margin:0 0 8px;line-height:1.6;font-size:13px;color:#444">텍사스 홀덤을 컴퓨터 플레이어(AI)와 연습하는 학습판입니다. 인원과 블라인드를 정하고 시작하면, 내 차례마다 <b>내 패 분석 · 코치</b>가 패의 강도와 추천 행동을 설명하고, <b>중계 · 해설</b>에서 상대의 속마음과 진행을 글로 보여 줍니다. 족보가 헷갈리면 위의 [족보 보기]를 누르세요. 실제 돈을 거는 게임이 아닌 학습용 도구입니다. · <a href="https://eastsea-kr.github.io/guides/holdem/">홀덤 가이드</a> · <a href="https://eastsea-kr.github.io/">웹 도구 모음</a></p>
+  <details id="introBox"><summary>이 학습판에 대해</summary>
+  <p id="introTxt" style="margin:0 0 8px;line-height:1.6;font-size:13px;color:#444">텍사스 홀덤을 컴퓨터 플레이어(AI)와 연습하는 학습판입니다. 인원과 블라인드를 정하고 시작하면, 내 차례마다 <b>내 패 분석 · 코치</b>가 패의 강도와 추천 행동을 설명하고, <b>중계 · 해설</b>에서 상대의 속마음과 진행을 글로 보여 줍니다. 족보가 헷갈리면 위의 [족보 보기]를 누르세요. 실제 돈을 거는 게임이 아닌 학습용 도구입니다. · <a href="https://eastsea-kr.github.io/holdem/equity/">홀덤 승률 계산기</a> · <a href="https://eastsea-kr.github.io/guides/holdem/">홀덤 가이드</a> · <a href="https://eastsea-kr.github.io/">웹 도구 모음</a></p>
+  </details>
   <div class="sgroups">
     <div class="sg"><b>게임</b>
       <label>인원 <select id="n"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></label>
