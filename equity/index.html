@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>홀덤 승률 계산기 - 핸드·보드·상대 범위로 에퀴티 계산 | EASTSEA 웹 도구</title>
+<meta name="description" content="텍사스 홀덤 승률(에퀴티) 계산기. 내 패와 보드, 상대 수를 고르면 승·무·패 확률을 계산하고, 상대를 무작위·상위 N% 범위·특정 카드로 지정할 수 있어요. 다음 카드별 승률 변화와 팟오즈 콜 판단, 링크 공유까지.">
+<link rel="canonical" href="https://eastsea-kr.github.io/holdem/equity/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5233953138321118"
+     crossorigin="anonymous"></script>
+<style>
+:root{--line:#d0d0d0;--line2:#e6e6e6;--text:#111;--dim:#555;--faint:#888;--bg:#fff;--soft:#f6f6f4;--acc:#1f6feb;--red:#c62828;--blue:#1d4ed8;--green:#2e7d32;--cw:30px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:14px 12px 40px}
+h1{font-size:22px;margin:4px 0 4px}
+header p{margin:0;color:var(--dim);font-size:13.5px;line-height:1.55}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0;background:#fff}
+.card h2{font-size:15.5px;margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h2 .n{font-weight:400;font-size:12.5px;color:var(--faint)}
+.lbl{font-size:12.5px;color:var(--dim);margin:12px 0 6px;display:flex;align-items:center;gap:8px}
+.lbl:first-child{margin-top:0}
+.slots{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.slots .sep{width:6px}
+.pc{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:var(--cw);height:calc(var(--cw)*1.38);border:1px solid #bbb;border-radius:5px;background:#fff;font-weight:700;line-height:1;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;flex:0 0 auto;font-size:calc(var(--cw)*.5)}
+.pc .s{font-size:calc(var(--cw)*.46);margin-top:2px}
+.pc.h,.pc.d{color:var(--red)}
+.fc .pc.d{color:var(--blue)} .fc .pc.c{color:var(--green)}
+.pc.empty{border-style:dashed;color:var(--faint);font-weight:400;font-size:12px;background:var(--soft)}
+.pc.active{outline:2px solid var(--acc);outline-offset:1px}
+.pc.used{opacity:.18;cursor:default}
+.pc.big{--cw:38px}
+.picker{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin-top:12px}
+.picker .pc{width:100%;height:auto;aspect-ratio:5/7}
+.opp{border-top:1px solid var(--line2);padding:10px 0 2px}
+.opp-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.opp-head b{font-size:13.5px;min-width:44px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:7px 10px;font:inherit;font-size:13px;color:var(--dim);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line2)}
+.seg button.on{background:#111;color:#fff;font-weight:700}
+.x{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:6px;width:28px;height:28px;cursor:pointer;color:var(--dim)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:13px;cursor:pointer;color:var(--text)}
+.btn.pri{background:#111;color:#fff;border-color:#111;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+select.sel{border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:13px;background:#fff;color:var(--text)}
+.range{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+.range input[type=range]{flex:1;min-width:140px;accent-color:#111}
+.grid{display:grid;grid-template-columns:repeat(13,1fr);gap:1px;margin-top:8px;font-size:10px;max-width:420px}
+.grid span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:var(--soft);color:#aaa;border-radius:2px;letter-spacing:-.5px}
+.grid span.in{background:#111;color:#fff}
+.hint{font-size:12px;color:var(--faint);margin-top:8px;line-height:1.55}
+/* 결과 */
+.pl{margin:10px 0}
+.pl-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13.5px}
+.pl-top b{font-size:14px}
+.pl-top .eq{font-size:22px;font-weight:800}
+.bar{height:10px;background:var(--soft);border-radius:5px;overflow:hidden;display:flex;margin-top:4px}
+.bar i{display:block;height:100%}
+.bar .w{background:#111}.bar .t{background:#9e9e9e}
+.pl small{color:var(--dim);font-size:12.5px}
+.mode{font-size:12px;color:var(--faint)}
+.cat{display:grid;grid-template-columns:112px 1fr 52px;gap:6px;align-items:center;font-size:12.5px;margin:3px 0}
+.cat .b{height:8px;background:var(--soft);border-radius:4px;overflow:hidden}.cat .b i{display:block;height:100%;background:#555}
+.cat span:last-child{text-align:right;color:var(--dim)}
+.next{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:5px;margin-top:8px}
+.nx{border:1px solid var(--line2);border-radius:7px;padding:4px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px}
+.nx .pc{--cw:24px;cursor:default}
+.nx.up{background:#e8f5e9;border-color:#a5d6a7}.nx.dn{background:#fdecea;border-color:#f5b7b1}
+.nx b{font-size:12px}
+.prog{height:3px;background:var(--soft);margin-top:8px;border-radius:2px;overflow:hidden}.prog i{display:block;height:100%;background:var(--acc);width:0}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kv label{font-size:12.5px;color:var(--dim)}
+.kv input{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;font-size:15px;margin-top:4px}
+.verdict{margin-top:10px;font-size:14px;line-height:1.6;background:var(--soft);border-radius:8px;padding:10px}
+.about{font-size:13px;color:var(--dim);line-height:1.7}
+footer{color:var(--faint);font-size:12px;text-align:center;margin-top:20px;line-height:1.7}
+a{color:var(--acc)}
+.hide{display:none!important}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:9px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (min-width:560px){:root{--cw:36px}}
+@media (max-width:360px){:root{--cw:27px}}
+</style>
+<!-- seo:start -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EASTSEA 웹 도구 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="홀덤 승률 계산기 - 핸드·보드·상대 범위로 에퀴티 계산 | EASTSEA 웹 도구">
+<meta property="og:description" content="텍사스 홀덤 승률(에퀴티) 계산기. 내 패와 보드, 상대 수를 고르면 승·무·패 확률을 계산하고, 상대를 무작위·상위 N% 범위·특정 카드로 지정할 수 있어요. 다음 카드별 승률 변화와 팟오즈 콜 판단, 링크 공유까지.">
+<meta property="og:url" content="https://eastsea-kr.github.io/holdem/equity/">
+<meta property="og:image" content="https://eastsea-kr.github.io/assets/og/holdem-equity.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eastsea-kr.github.io/assets/og/holdem-equity.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "홀덤 승률 계산기", "url": "https://eastsea-kr.github.io/holdem/equity/", "description": "텍사스 홀덤 승률(에퀴티) 계산기. 내 패와 보드, 상대 수를 고르면 승·무·패 확률을 계산하고, 상대를 무작위·상위 N% 범위·특정 카드로 지정할 수 있어요. 다음 카드별 승률 변화와 팟오즈 콜 판단, 링크 공유까지.", "applicationCategory": "EducationalApplication", "operatingSystem": "웹 브라우저 (Windows, macOS, Android, iOS)", "browserRequirements": "JavaScript 필요", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "image": "https://eastsea-kr.github.io/assets/og/holdem-equity.jpg", "publisher": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}}</script>
+<!-- seo:end -->
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>홀덤 승률 계산기</h1>
+  <p>내 패와 보드, 상대를 고르면 끝까지 갔을 때 이길 확률(에퀴티)을 계산해요. 상대는 무작위, 상위 N% 범위, 특정 카드로 지정할 수 있어요.</p>
+</header>
+
+<section class="card" id="setup">
+  <h2>카드 고르기 <span class="n">칸을 누른 뒤 아래에서 카드를 고르세요</span></h2>
+  <div class="lbl">내 패</div>
+  <div class="slots" id="sHero"></div>
+  <div class="lbl">보드 <span style="color:var(--faint)">(플랍 3장 · 턴 · 리버, 비워 두면 프리플랍)</span></div>
+  <div class="slots" id="sBoard"></div>
+  <div class="lbl" style="margin-bottom:0">상대</div>
+  <div id="opps"></div>
+  <div class="btns" style="margin-top:6px">
+    <button class="btn" id="addOpp">+ 상대 추가</button>
+  </div>
+  <div class="picker" id="picker"></div>
+  <div class="btns">
+    <button class="btn" id="clear">모두 지우기</button>
+    <button class="btn" id="share">링크 복사</button>
+    <select class="sel" id="ex"><option value="">예시 불러오기</option></select>
+    <label class="btn" style="cursor:pointer"><input type="checkbox" id="four" style="margin:0"> 4색 카드</label>
+  </div>
+</section>
+
+<section class="card" id="res">
+  <h2>결과 <span class="mode" id="mode"></span></h2>
+  <div id="out"><div class="hint">내 패 2장을 고르면 바로 계산해요.</div></div>
+  <div class="prog"><i id="prog"></i></div>
+  <div id="cats"></div>
+</section>
+
+<section class="card" id="nextCard">
+  <h2>다음 카드별 승률 <span class="n" id="nextNote">보드가 3장이나 4장일 때 볼 수 있어요</span></h2>
+  <button class="btn pri" id="nextBtn" disabled>계산하기</button>
+  <div id="nextOut"></div>
+</section>
+
+<section class="card">
+  <h2>팟오즈로 콜 판단</h2>
+  <div class="kv">
+    <div><label for="pot">지금 팟 (상대 베팅 포함)</label><input id="pot" type="number" inputmode="numeric" min="0" value="100"></div>
+    <div><label for="call">내가 낼 콜 금액</label><input id="call" type="number" inputmode="numeric" min="0" value="50"></div>
+  </div>
+  <div class="verdict" id="verdict"></div>
+  <div class="hint">필요 승률 = 콜 ÷ (팟 + 콜). 내 에퀴티가 이보다 높으면 장기적으로 이득인 콜이에요. 앞으로 더 들어올 베팅(임플라이드 오즈)은 넣지 않았어요.</div>
+</section>
+
+<section class="card about">
+  <h2>이 도구에 대해</h2>
+  <p>경우의 수가 적으면 남은 카드를 전부 세어 <b>정확한 값</b>을, 많으면 무작위로 수만 번 돌려 보는 <b>시뮬레이션</b>으로 계산해요. 시뮬레이션은 결과 옆에 오차 범위를 함께 보여 줘요. 범위의 "상위 N%"는 1,326가지 시작 핸드 조합을 무작위 상대 한 명에 대한 승률 순으로 줄 세운 기준이에요.</p>
+  <p>승률이 무엇이고 어떻게 쓰는지는 <a href="https://eastsea-kr.github.io/guides/holdem/equity.html">승률(에퀴티) 가이드</a>, <a href="https://eastsea-kr.github.io/guides/holdem/pot-odds.html">팟오즈 가이드</a>, <a href="https://eastsea-kr.github.io/guides/holdem/outs.html">아웃츠 가이드</a>에 정리했어요. 직접 쳐 보며 배우려면 <a href="https://eastsea-kr.github.io/holdem/">홀덤 학습판</a>을 써 보세요.</p>
+</section>
+<footer><a href="https://eastsea-kr.github.io/">EASTSEA 웹 도구 모음</a> · <a href="https://eastsea-kr.github.io/guides/holdem/">홀덤 가이드</a> · <a href="https://eastsea-kr.github.io/privacy.html">개인정보처리방침</a><br>확률 학습용 도구이며 실제 돈을 거는 게임에 쓰지 마세요.</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+// 7장 평가: 높을수록 강함. 카드 = rank*4+suit (rank 0=2 ... 12=A)
+const EV = (() => {
+  const STR = []; // 스트레이트 판정용: 각 최고 랭크의 마스크
+  for (let hi = 12; hi >= 4; hi--) STR.push([hi, (0x1f << (hi - 4))]);
+  STR.push([3, 0x100f]); // A2345
+  function straightHi(m) { for (const [hi, s] of STR) if ((m & s) === s) return hi; return -1; }
+  function topBits(m, n) { let v = 0, k = 0; for (let r = 12; r >= 0 && k < n; r--) if (m >> r & 1) { v = v * 16 + r; k++; } while (k < n) { v *= 16; k++; } return v; }
+  const cnt = new Int8Array(13), sm = new Int32Array(4), sc = new Int8Array(4);
+  function eval7(cs, n) {
+    cnt.fill(0); sm.fill(0); sc.fill(0); let all = 0;
+    for (let i = 0; i < n; i++) { const c = cs[i], r = c >> 2, s = c & 3; cnt[r]++; sm[s] |= 1 << r; sc[s]++; all |= 1 << r; }
+    let fs = -1; for (let s = 0; s < 4; s++) if (sc[s] >= 5) fs = s;
+    if (fs >= 0) { const h = straightHi(sm[fs]); if (h >= 0) return (8 << 20) | h; }
+    let q = -1, t1 = -1, t2 = -1, p1 = -1, p2 = -1;
+    for (let r = 12; r >= 0; r--) { const c = cnt[r]; if (c === 4) q = r; else if (c === 3) { if (t1 < 0) t1 = r; else if (t2 < 0) t2 = r; } else if (c === 2) { if (p1 < 0) p1 = r; else if (p2 < 0) p2 = r; } }
+    if (q >= 0) return (7 << 20) | (q << 4) | topBits(all & ~(1 << q), 1);
+    if (t1 >= 0 && (t2 >= 0 || p1 >= 0)) return (6 << 20) | (t1 << 4) | (t2 > p1 ? t2 : p1);
+    if (fs >= 0) return (5 << 20) | topBits(sm[fs], 5);
+    const sh = straightHi(all); if (sh >= 0) return (4 << 20) | sh;
+    if (t1 >= 0) return (3 << 20) | (t1 << 8) | topBits(all & ~(1 << t1), 2);
+    if (p1 >= 0 && p2 >= 0) return (2 << 20) | (p1 << 8) | (p2 << 4) | topBits(all & ~(1 << p1) & ~(1 << p2), 1);
+    if (p1 >= 0) return (1 << 20) | (p1 << 12) | topBits(all & ~(1 << p1), 3);
+    return topBits(all, 5);
+  }
+  return { eval7 };
+})();
+
+</script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const RK = '23456789TJQKA', SU = 'shdc', SYM = { s: '♠', h: '♥', d: '♦', c: '♣' };
+const ORDER = ["AA","KK","QQ","JJ","TT","99","88","AKs","AQs","77","AKo","AJs","ATs","AQo","KQs","66","AJo","A9s","KJs","ATo","A8s","KTs","KQo","A7s","A9o","KJo","55","A8o","QJs","K9s","KTo","A5s","A6s","QTs","A7o","A4s","A3s","A5o","K9o","K8s","JTs","K7s","QJo","QTo","Q9s","A2s","A6o","44","A4o","K6s","Q8s","K8o","K5s","A3o","JTo","K4s","K7o","J9s","A2o","Q9o","K6o","Q7s","K3s","T9s","J8s","K5o","33","K2s","Q6s","Q8o","J9o","Q5s","K4o","T8s","J7s","Q7o","Q4s","T9o","J8o","K3o","Q3s","98s","Q6o","22","K2o","T7s","Q5o","J6s","Q2s","J5s","T8o","J7o","97s","J4s","Q4o","T6s","Q3o","T7o","J6o","J3s","98o","87s","Q2o","T5s","J5o","96s","J2s","T4s","97o","86s","T6o","J4o","76s","T3s","87o","95s","J3o","T2s","96o","85s","J2o","T5o","94s","75s","86o","T4o","93s","65s","T3o","95o","92s","84s","76o","54s","74s","85o","T2o","64s","75o","94o","82s","83s","93o","65o","53s","73s","63s","92o","84o","43s","74o","72s","64o","54o","52s","62s","83o","42s","82o","73o","53o","63o","32s","43o","72o","52o","62o","42o","32o"];
+const CATS = ['하이카드', '원페어', '투페어', '트리플', '스트레이트', '플러시', '풀하우스', '포카드', '스트레이트 플러시'];
+const cardStr = c => RK[c >> 2] + SU[c & 3];
+const parseCard = s => { if (!s || s.length < 2) return -1; const r = RK.indexOf(s[0].toUpperCase()), u = SU.indexOf(s[1].toLowerCase()); return r < 0 || u < 0 ? -1 : r * 4 + u; };
+const rkLabel = r => RK[r] === 'T' ? '10' : RK[r];
+
+/* ---- 상태 ---- */
+const S = { hero: [-1, -1], board: [-1, -1, -1, -1, -1], opps: [{ type: 'random', cards: [-1, -1], pct: 20, grid: false }], active: { k: 'hero', i: 0 } };
+
+/* ---- 범위 ---- */
+// ORDER: 169가지 시작 핸드를 무작위 상대 한 명에 대한 승률 순으로 정렬한 목록
+function combosOf(name) {
+  const a = RK.indexOf(name[0]), b = RK.indexOf(name[1]), out = [];
+  if (a === b) { for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) out.push([a * 4 + i, a * 4 + j]); }
+  else if (name[2] === 's') { for (let i = 0; i < 4; i++) out.push([a * 4 + i, b * 4 + i]); }
+  else { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if (i !== j) out.push([a * 4 + i, b * 4 + j]); }
+  return out;
+}
+const rangeCache = {};
+function rangeOf(pct) {
+  if (rangeCache[pct]) return rangeCache[pct];
+  const target = 1326 * pct / 100, hands = [], combos = [];
+  for (const n of ORDER) { if (combos.length >= target - 0.5 && combos.length) break; hands.push(n); combos.push(...combosOf(n)); }
+  return rangeCache[pct] = { hands: new Set(hands), combos };
+}
+
+/* ---- 계산 ---- */
+let gen = 0;
+const allSet = () => [...S.hero, ...S.board, ...S.opps.flatMap(o => o.type === 'cards' ? o.cards : [])].filter(c => c >= 0);
+function nCk(n, k) { let r = 1; for (let i = 0; i < k; i++) r = r * (n - i) / (i + 1); return Math.round(r); }
+function rng() { return Math.random(); }
+
+function setupPlayers(board) {
+  const players = [{ fixed: S.hero.slice() }];
+  for (const o of S.opps) {
+    if (o.type === 'cards' && o.cards[0] >= 0 && o.cards[1] >= 0) players.push({ fixed: o.cards.slice() });
+    else if (o.type === 'range') players.push({ range: rangeOf(o.pct).combos });
+    else players.push({ random: true });
+  }
+  return players;
+}
+
+// 한 판 결과를 누적: res.win[i], res.tie[i], res.eq[i], res.cat[]
+function score(players, hands, board, res) {
+  const cs = new Int32Array(7);
+  for (let k = 0; k < 5; k++) cs[k + 2] = board[k];
+  let best = -1, nb = 0; const v = [];
+  for (let i = 0; i < players.length; i++) {
+    cs[0] = hands[i][0]; cs[1] = hands[i][1];
+    const x = EV.eval7(cs, 7); v.push(x);
+    if (x > best) { best = x; nb = 1; } else if (x === best) nb++;
+  }
+  res.cat[v[0] >> 20]++;
+  for (let i = 0; i < v.length; i++) if (v[i] === best) { if (nb === 1) res.win[i]++; else res.tie[i]++; res.eq[i] += 1 / nb; }
+  res.n++;
+}
+
+// 정확 계산이 가능한지: 모든 상대가 카드 지정이고, 남은 보드 경우의 수가 감당할 만할 때
+function plan(players, board) {
+  const known = board.filter(c => c >= 0);
+  const dead = new Set([...players.flatMap(p => p.fixed || []), ...known]);
+  const k = 5 - known.length, n = 52 - dead.size;
+  const allFixed = players.every(p => p.fixed);
+  if (allFixed && nCk(n, k) <= 600000) return { exact: true, total: nCk(n, k), k, dead, known };
+  return { exact: false, total: players.length <= 3 ? 60000 : 40000, k, dead, known };
+}
+
+function runCalc(onDone, opts = {}) {
+  const my = ++gen;
+  const players = setupPlayers();
+  const pl = plan(players, S.board);
+  const res = { win: Array(players.length).fill(0), tie: Array(players.length).fill(0), eq: Array(players.length).fill(0), cat: Array(9).fill(0), n: 0, exact: pl.exact };
+  const deck = []; for (let c = 0; c < 52; c++) if (!pl.dead.has(c)) deck.push(c);
+  const hands = players.map(p => p.fixed ? p.fixed : [0, 0]);
+  const board = new Int32Array(5); pl.known.forEach((c, i) => board[i] = c);
+  const kn = pl.known.length;
+  let iter = null;
+  if (pl.exact) {
+    // 남은 보드 조합을 차례로 생성
+    const idx = []; for (let i = 0; i < pl.k; i++) idx.push(i);
+    let doneAll = pl.k === 0 ? false : false, first = true;
+    iter = () => {
+      if (first) { first = false; } else {
+        let i = pl.k - 1; while (i >= 0 && idx[i] === deck.length - pl.k + i) i--;
+        if (i < 0) return false;
+        idx[i]++; for (let j = i + 1; j < pl.k; j++) idx[j] = idx[j - 1] + 1;
+      }
+      for (let i = 0; i < pl.k; i++) board[kn + i] = deck[idx[i]];
+      score(players, hands, board, res); return true;
+    };
+    if (pl.k === 0) { score(players, hands, board, res); iter = () => false; }
+  } else {
+    const used = new Uint8Array(52);
+    let fail = false;
+    iter = () => {
+      if (res.n >= pl.total || fail) return false;
+      used.fill(0); pl.dead.forEach(c => used[c] = 1);
+      // 범위 상대 먼저 (겹치지 않게), 그다음 무작위 상대, 마지막에 보드
+      for (let i = 0; i < players.length; i++) {
+        const p = players[i]; if (!p.range) continue;
+        let t = 0, c;
+        do { c = p.range[(rng() * p.range.length) | 0]; } while ((used[c[0]] || used[c[1]]) && ++t < 300);
+        if (t >= 300) { fail = true; res.fail = true; return false; }
+        used[c[0]] = used[c[1]] = 1; hands[i] = c;
+      }
+      const draw = () => { let c; do { c = (rng() * 52) | 0; } while (used[c]); used[c] = 1; return c; };
+      for (let i = 0; i < players.length; i++) if (players[i].random) hands[i] = [draw(), draw()];
+      for (let j = kn; j < 5; j++) board[j] = draw();
+      score(players, hands, board, res); return true;
+    };
+  }
+  const t0 = performance.now();
+  const step = () => {
+    if (my !== gen) return;
+    const until = performance.now() + 30;
+    let more = true;
+    while (performance.now() < until && (more = iter()));
+    $('#prog').style.width = Math.min(100, res.n / pl.total * 100) + '%';
+    if (more && my === gen) { if (opts.partial) opts.partial(res, players); setTimeout(step, 0); }
+    else { $('#prog').style.width = '0'; res.ms = performance.now() - t0; onDone(res, players); }
+  };
+  step();
+}
+
+/* ---- 그리기 ---- */
+function cardEl(c, opt = {}) {
+  const d = document.createElement('span');
+  if (c < 0) { d.className = 'pc empty' + (opt.active ? ' active' : ''); d.textContent = opt.ph || ''; }
+  else { const s = SU[c & 3]; d.className = 'pc ' + s + (opt.active ? ' active' : '') + (opt.used ? ' used' : ''); d.innerHTML = `${rkLabel(c >> 2)}<span class="s">${SYM[s]}</span>`; d.title = cardStr(c); }
+  if (opt.on) d.onclick = opt.on;
+  return d;
+}
+function slotRow(el, arr, key, phs, oi) {
+  el.innerHTML = '';
+  arr.forEach((c, i) => {
+    if (key === 'board' && (i === 3 || i === 4)) { const s = document.createElement('span'); s.className = 'sep'; el.appendChild(s); }
+    const a = S.active;
+    const isAct = a.k === key && a.i === i && (key !== 'opp' || a.o === oi);
+    el.appendChild(cardEl(c, {
+      active: isAct, ph: phs[i], on: () => {
+        if (c >= 0) { arr[i] = -1; }
+        S.active = { k: key, i, o: oi }; render(); recalc();
+      }
+    }));
+  });
+}
+function nextEmpty() {
+  const slots = [];
+  S.hero.forEach((c, i) => slots.push({ k: 'hero', i, c }));
+  S.board.forEach((c, i) => slots.push({ k: 'board', i, c }));
+  S.opps.forEach((o, oi) => { if (o.type === 'cards') o.cards.forEach((c, i) => slots.push({ k: 'opp', i, o: oi, c })); });
+  const cur = slots.findIndex(s => s.k === S.active.k && s.i === S.active.i && (s.k !== 'opp' || s.o === S.active.o));
+  for (let j = 1; j <= slots.length; j++) { const s = slots[(cur + j) % slots.length]; if (s.c < 0) return s; }
+  return null;
+}
+function getArr(a) { return a.k === 'hero' ? S.hero : a.k === 'board' ? S.board : S.opps[a.o] && S.opps[a.o].cards; }
+function pick(c) {
+  let a = S.active, arr = getArr(a);
+  if (!arr) { a = S.active = { k: 'hero', i: 0 }; arr = S.hero; }
+  if (a.k === 'board') {
+    // 보드는 앞에서부터 채워요
+    const first = S.board.indexOf(-1); if (first >= 0 && first < a.i && S.board[a.i] < 0) a = S.active = { k: 'board', i: first };
+  }
+  arr[a.i] = c;
+  const n = nextEmpty(); if (n) S.active = { k: n.k, i: n.i, o: n.o };
+  render(); recalc();
+}
+function render() {
+  slotRow($('#sHero'), S.hero, 'hero', ['', '']);
+  slotRow($('#sBoard'), S.board, 'board', ['플랍', '', '', '턴', '리버']);
+  const box = $('#opps'); box.innerHTML = '';
+  S.opps.forEach((o, oi) => {
+    const d = document.createElement('div'); d.className = 'opp';
+    d.innerHTML = `<div class="opp-head"><b>상대 ${oi + 1}</b><div class="seg"><button data-v="random">무작위</button><button data-v="range">범위</button><button data-v="cards">카드</button></div>${S.opps.length > 1 ? '<button class="x" title="빼기">✕</button>' : ''}</div>`;
+    d.querySelectorAll('.seg button').forEach(b => {
+      b.classList.toggle('on', b.dataset.v === o.type);
+      b.onclick = () => { o.type = b.dataset.v; if (o.type === 'cards') S.active = { k: 'opp', i: o.cards[0] < 0 ? 0 : 1, o: oi }; render(); recalc(); };
+    });
+    const x = d.querySelector('.x'); if (x) x.onclick = () => { S.opps.splice(oi, 1); if (S.active.k === 'opp') S.active = { k: 'hero', i: 0 }; render(); recalc(); };
+    if (o.type === 'cards') { const r = document.createElement('div'); r.className = 'slots'; r.style.marginTop = '8px'; slotRow(r, o.cards, 'opp', ['', ''], oi); d.appendChild(r); }
+    if (o.type === 'range') {
+      const R = rangeOf(o.pct);
+      const r = document.createElement('div'); r.className = 'range';
+      r.innerHTML = `<input type="range" min="5" max="100" step="5" value="${o.pct}" aria-label="범위"><span><b>상위 ${o.pct}%</b> · ${R.combos.length}조합</span><button class="btn" style="padding:5px 9px">${o.grid ? '표 닫기' : '범위 표'}</button>`;
+      r.querySelector('input').oninput = e => { o.pct = +e.target.value; render(); recalc(); };
+      r.querySelector('button').onclick = () => { o.grid = !o.grid; render(); };
+      d.appendChild(r);
+      if (o.grid) {
+        const g = document.createElement('div'); g.className = 'grid';
+        for (let i = 12; i >= 0; i--) for (let j = 12; j >= 0; j--) {
+          const n = i === j ? RK[i] + RK[j] : i > j ? RK[i] + RK[j] + 's' : RK[j] + RK[i] + 'o';
+          const s = document.createElement('span'); s.textContent = n.replace('T', 'T'); if (R.hands.has(n)) s.className = 'in'; g.appendChild(s);
+        }
+        d.appendChild(g);
+        d.insertAdjacentHTML('beforeend', '<div class="hint">오른쪽 위는 같은 무늬(s), 왼쪽 아래는 다른 무늬(o), 대각선은 페어예요.</div>');
+      }
+    }
+    box.appendChild(d);
+  });
+  $('#addOpp').disabled = S.opps.length >= 8;
+  const used = new Set(allSet());
+  const pk = $('#picker'); pk.innerHTML = '';
+  for (let s = 0; s < 4; s++) for (let r = 12; r >= 0; r--) {
+    const c = r * 4 + [0, 1, 2, 3][s];
+    const u = used.has(c);
+    pk.appendChild(cardEl(c, { used: u, on: u ? null : () => pick(c) }));
+  }
+  writeURL();
+}
+
+/* ---- 결과 표시 ---- */
+let last = null;
+function showResult(res, players, partial) {
+  const names = ['나', ...S.opps.map((o, i) => `상대 ${i + 1}` + (o.type === 'random' ? ' (무작위)' : o.type === 'range' ? ` (상위 ${o.pct}%)` : ''))];
+  const n = res.n || 1;
+  let h = '';
+  players.forEach((p, i) => {
+    const w = res.win[i] / n * 100, t = res.tie[i] / n * 100, e = res.eq[i] / n * 100;
+    const cards = p.fixed ? p.fixed.map(c => `<span style="color:${'hd'.includes(SU[c & 3]) ? 'var(--red)' : 'inherit'}">${rkLabel(c >> 2)}${SYM[SU[c & 3]]}</span>`).join(' ') : '';
+    h += `<div class="pl"><div class="pl-top"><span><b>${names[i]}</b> ${cards}</span><span class="eq">${e.toFixed(1)}%</span></div>
+      <div class="bar"><i class="w" style="width:${w}%"></i><i class="t" style="width:${t}%"></i></div>
+      <small>승 ${w.toFixed(1)}% · 무 ${t.toFixed(1)}%</small></div>`;
+  });
+  $('#out').innerHTML = res.fail ? '<div class="hint">범위 상대의 조합이 이미 고른 카드와 겹쳐서 계산할 수 없어요. 범위를 넓혀 주세요.</div>' : h;
+  if (res.exact) $('#mode').textContent = `정확 계산 · ${res.n.toLocaleString()}가지 보드`;
+  else { const e0 = res.eq[0] / n, se = Math.sqrt(e0 * (1 - e0) / n) * 196; $('#mode').textContent = `시뮬레이션 ${res.n.toLocaleString()}회 · 오차 약 ±${se.toFixed(1)}%p${partial ? ' · 계산 중' : ''}`; }
+  const known = S.board.filter(c => c >= 0).length;
+  if (!partial && known < 5) {
+    let c = '<div class="lbl" style="margin-top:14px">리버까지 갔을 때 내 최종 족보</div>';
+    for (let k = 8; k >= 0; k--) { const v = res.cat[k] / n * 100; if (v < 0.05 && k > 0) continue; c += `<div class="cat"><span>${CATS[k]}</span><div class="b"><i style="width:${Math.min(100, v)}%"></i></div><span>${v.toFixed(1)}%</span></div>`; }
+    $('#cats').innerHTML = c;
+  } else if (!partial) $('#cats').innerHTML = '';
+  last = { eq: res.eq[0] / n };
+  verdict();
+}
+let timer = null;
+function recalc() {
+  clearTimeout(timer);
+  $('#nextOut').innerHTML = '';
+  const known = S.board.filter(c => c >= 0).length;
+  const boardOk = S.board.slice(0, known).every(c => c >= 0) && (known === 0 || known >= 3);
+  const ready = S.hero[0] >= 0 && S.hero[1] >= 0;
+  $('#nextBtn').disabled = !(ready && boardOk && (known === 3 || known === 4));
+  $('#nextNote').textContent = known === 3 ? '턴에 각 카드가 나오면 내 승률이 어떻게 바뀌는지' : known === 4 ? '리버에 각 카드가 나오면 내 승률이 어떻게 바뀌는지' : '보드가 3장이나 4장일 때 볼 수 있어요';
+  if (!ready) { gen++; $('#out').innerHTML = '<div class="hint">내 패 2장을 고르면 바로 계산해요.</div>'; $('#mode').textContent = ''; $('#cats').innerHTML = ''; last = null; verdict(); return; }
+  if (!boardOk) { gen++; $('#out').innerHTML = '<div class="hint">보드는 플랍 3장부터 차례로 채워 주세요 (1~2장만 있는 보드는 없어요).</div>'; $('#mode').textContent = ''; $('#cats').innerHTML = ''; return; }
+  timer = setTimeout(() => runCalc((r, p) => showResult(r, p, false), { partial: (r, p) => showResult(r, p, true) }), 120);
+}
+
+/* ---- 다음 카드 ---- */
+$('#nextBtn').onclick = () => {
+  const known = S.board.filter(c => c >= 0).length;
+  const base = last ? last.eq : null;
+  const dead = new Set(allSet());
+  const cards = []; for (let c = 0; c < 52; c++) if (!dead.has(c)) cards.push(c);
+  const out = $('#nextOut'); out.innerHTML = '<div class="hint">계산 중…</div>';
+  const results = []; let k = 0; const my = ++gen;
+  const saveBoard = S.board.slice();
+  const one = () => {
+    if (my !== gen) return;
+    if (k >= cards.length) { S.board = saveBoard; draw(); return; }
+    const c = cards[k++];
+    S.board = saveBoard.slice(); S.board[known] = c;
+    const players = setupPlayers(), pl = plan(players, S.board);
+    // 카드 하나당 계산량을 줄여요: 정확 계산이 가능하면 정확하게, 아니면 2,500회
+    const res = { win: [], tie: [], eq: Array(players.length).fill(0), cat: Array(9).fill(0), n: 0 };
+    res.win = Array(players.length).fill(0); res.tie = Array(players.length).fill(0);
+    const deck = []; for (let x = 0; x < 52; x++) if (!pl.dead.has(x)) deck.push(x);
+    const hands = players.map(p => p.fixed ? p.fixed : [0, 0]);
+    const board = new Int32Array(5); pl.known.forEach((x, i) => board[i] = x);
+    const kn = pl.known.length;
+    if (pl.exact && pl.total <= 50) {
+      if (pl.k === 0) score(players, hands, board, res);
+      else for (const x of deck) { board[4] = x; score(players, hands, board, res); }
+    } else {
+      const used = new Uint8Array(52);
+      for (let t = 0; t < 2500; t++) {
+        used.fill(0); pl.dead.forEach(x => used[x] = 1);
+        let bad = false;
+        for (let i = 0; i < players.length; i++) { const p = players[i]; if (!p.range) continue; let q = 0, cc; do { cc = p.range[(Math.random() * p.range.length) | 0]; } while ((used[cc[0]] || used[cc[1]]) && ++q < 300); if (q >= 300) { bad = true; break; } used[cc[0]] = used[cc[1]] = 1; hands[i] = cc; }
+        if (bad) break;
+        const dr = () => { let x; do { x = (Math.random() * 52) | 0; } while (used[x]); used[x] = 1; return x; };
+        for (let i = 0; i < players.length; i++) if (players[i].random) hands[i] = [dr(), dr()];
+        for (let j = kn; j < 5; j++) board[j] = dr();
+        score(players, hands, board, res);
+      }
+    }
+    results.push({ c, eq: res.n ? res.eq[0] / res.n : 0 });
+    $('#prog').style.width = (k / cards.length * 100) + '%';
+    setTimeout(one, 0);
+  };
+  const draw = () => {
+    $('#prog').style.width = '0';
+    S.board = saveBoard;
+    const b = base == null ? results.reduce((a, r) => a + r.eq, 0) / results.length : base;
+    results.sort((x, y) => y.eq - x.eq || x.c - y.c);
+    const up = results.filter(r => r.eq - b >= 0.1), dn = results.filter(r => b - r.eq >= 0.1);
+    let h = `<div class="hint" style="margin-top:10px">지금 내 승률 <b>${(b * 100).toFixed(1)}%</b> · 크게 오르는 카드(+10%p 이상) <b>${up.length}장</b> · 크게 떨어지는 카드 <b>${dn.length}장</b>. 오르는 카드가 흔히 말하는 아웃츠예요.</div><div class="next ${$('#four').checked ? 'fc' : ''}">`;
+    results.forEach(r => { const d = r.eq - b; h += `<div class="nx ${d >= .1 ? 'up' : d <= -.1 ? 'dn' : ''}">${cardEl(r.c).outerHTML}<b>${(r.eq * 100).toFixed(0)}%</b><span>${d >= 0 ? '+' : ''}${(d * 100).toFixed(0)}</span></div>`; });
+    $('#nextOut').innerHTML = h + '</div>';
+    if (!up.length && !dn.length) $('#nextOut').insertAdjacentHTML('beforeend', '<div class="hint">어떤 카드가 나와도 승률이 크게 바뀌지 않아요.</div>');
+  };
+  one();
+};
+
+/* ---- 팟오즈 ---- */
+function verdict() {
+  const pot = +$('#pot').value || 0, call = +$('#call').value || 0;
+  const need = call > 0 ? call / (pot + call) : 0;
+  let h = `필요 승률 <b>${(need * 100).toFixed(1)}%</b>`;
+  if (last && call > 0) {
+    const e = last.eq, diff = (e - need) * 100;
+    const ev = e * (pot + call) - call;
+    h += ` · 내 에퀴티 <b>${(e * 100).toFixed(1)}%</b><br>${diff >= 0 ? '✅ 콜이 장기적으로 이득이에요' : '❌ 콜하면 장기적으로 손해예요'} (차이 ${diff >= 0 ? '+' : ''}${diff.toFixed(1)}%p, 콜 한 번의 기대값 ${ev >= 0 ? '+' : ''}${ev.toFixed(1)})`;
+  } else if (!last) h += ' · 위에서 내 패를 고르면 콜이 이득인지 알려 드려요';
+  $('#verdict').innerHTML = h;
+}
+$('#pot').oninput = verdict; $('#call').oninput = verdict;
+
+/* ---- 주소로 공유 ---- */
+function writeURL() {
+  const h = S.hero.filter(c => c >= 0).map(cardStr).join('');
+  const b = S.board.filter(c => c >= 0).map(cardStr).join('');
+  const o = S.opps.map(x => x.type === 'random' ? 'r' : x.type === 'range' ? 'r' + x.pct : x.cards.filter(c => c >= 0).map(cardStr).join('') || 'c').join(',');
+  const q = new URLSearchParams(); if (h) q.set('h', h); if (b) q.set('b', b); q.set('o', o);
+  try { history.replaceState(null, '', '?' + q.toString()); } catch (e) { }
+}
+function readURL(qs) {
+  const q = new URLSearchParams(qs);
+  const cards = s => (s || '').match(/../g) || [];
+  const hc = cards(q.get('h')).map(parseCard); S.hero = [hc[0] ?? -1, hc[1] ?? -1];
+  const bc = cards(q.get('b')).map(parseCard); S.board = [0, 1, 2, 3, 4].map(i => bc[i] ?? -1);
+  if (q.get('o')) S.opps = q.get('o').split(',').slice(0, 8).map(t => {
+    if (t === 'r') return { type: 'random', cards: [-1, -1], pct: 20 };
+    if (/^r\d+$/.test(t)) return { type: 'range', cards: [-1, -1], pct: Math.max(5, Math.min(100, Math.round(+t.slice(1) / 5) * 5)) };
+    const cc = cards(t).map(parseCard); return { type: 'cards', cards: [cc[0] ?? -1, cc[1] ?? -1], pct: 20 };
+  });
+  // 중복 카드 제거
+  const seen = new Set();
+  const fix = a => a.forEach((c, i) => { if (c >= 0) { if (seen.has(c)) a[i] = -1; else seen.add(c); } });
+  fix(S.hero); fix(S.board); S.opps.forEach(o => fix(o.cards));
+  const n = nextEmpty(); if (n) S.active = { k: n.k, i: n.i, o: n.o };
+}
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 1600); }
+$('#share').onclick = async () => {
+  const url = location.href.startsWith('http') ? location.href : 'https://eastsea-kr.github.io/holdem/equity/' + location.search;
+  try { await navigator.clipboard.writeText(url); toast('링크를 복사했어요'); } catch (e) { prompt('이 주소를 복사하세요', url); }
+};
+$('#clear').onclick = () => { S.hero = [-1, -1]; S.board = [-1, -1, -1, -1, -1]; S.opps = [{ type: 'random', cards: [-1, -1], pct: 20 }]; S.active = { k: 'hero', i: 0 }; render(); recalc(); };
+$('#addOpp').onclick = () => { if (S.opps.length < 8) { S.opps.push({ type: 'random', cards: [-1, -1], pct: 20 }); render(); recalc(); } };
+const EX = [
+  ['AK 수딧 vs QQ (코인 플립)', 'h=AsKs&o=QhQd'],
+  ['AA vs KK', 'h=AhAs&o=KdKc'],
+  ['플러시 드로우 vs 탑페어 (플랍)', 'h=AhTh&b=Kh7h2c&o=KsQd'],
+  ['오픈엔디드 스트레이트 드로우 (턴)', 'h=9s8s&b=7dTc2hKs&o=AcKd'],
+  ['포켓 77 vs 상대 3명 무작위', 'h=7c7d&o=r,r,r'],
+  ['AQo vs 상위 10% 범위', 'h=AdQc&o=r10'],
+  ['72o vs 무작위 (가장 약한 패)', 'h=7h2c&o=r']
+];
+EX.forEach(([n], i) => $('#ex').insertAdjacentHTML('beforeend', `<option value="${i}">${n}</option>`));
+$('#ex').onchange = e => { const x = EX[+e.target.value]; e.target.value = ''; if (!x) return; readURL(x[1]); render(); recalc(); };
+const fourKey = 'holdemEq.four';
+try { $('#four').checked = localStorage.getItem(fourKey) === '1'; } catch (e) { }
+const applyFour = () => { document.body.classList.toggle('fc', $('#four').checked); try { localStorage.setItem(fourKey, $('#four').checked ? '1' : '0'); } catch (e) { } };
+$('#four').onchange = () => { applyFour(); };
+applyFour();
+
+readURL(location.search);
+if (!location.search) { readURL('h=AsKs&o=QhQd'); }
+render(); recalc();
+})();
+</script>
+</body>
+</html>
