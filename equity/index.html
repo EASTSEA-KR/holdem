@@ -74,6 +74,8 @@ select.sel{border:1px solid var(--line);border-radius:8px;padding:8px;font:inher
 .kv input{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;font-size:15px;margin-top:4px}
 .verdict{margin-top:10px;font-size:14px;line-height:1.6;background:var(--soft);border-radius:8px;padding:10px}
 .about{font-size:13px;color:var(--dim);line-height:1.7}
+.about summary{font-size:15.5px;font-weight:700;color:var(--text);cursor:pointer}
+.about[open] summary{margin-bottom:8px}
 footer{color:var(--faint);font-size:12px;text-align:center;margin-top:20px;line-height:1.7}
 a{color:var(--acc)}
 .hide{display:none!important}
@@ -147,11 +149,11 @@ a{color:var(--acc)}
   <div class="hint">필요 승률 = 콜 ÷ (팟 + 콜). 내 에퀴티가 이보다 높으면 장기적으로 이득인 콜이에요. 앞으로 더 들어올 베팅(임플라이드 오즈)은 넣지 않았어요.</div>
 </section>
 
-<section class="card about">
-  <h2>이 도구에 대해</h2>
+<details class="card about">
+  <summary>이 도구에 대해</summary>
   <p>경우의 수가 적으면 남은 카드를 전부 세어 <b>정확한 값</b>을, 많으면 무작위로 수만 번 돌려 보는 <b>시뮬레이션</b>으로 계산해요. 시뮬레이션은 결과 옆에 오차 범위를 함께 보여 줘요. 범위의 "상위 N%"는 1,326가지 시작 핸드 조합을 무작위 상대 한 명에 대한 승률 순으로 줄 세운 기준이에요.</p>
   <p>승률이 무엇이고 어떻게 쓰는지는 <a href="https://eastsea-kr.github.io/guides/holdem/equity.html">승률(에퀴티) 가이드</a>, <a href="https://eastsea-kr.github.io/guides/holdem/pot-odds.html">팟오즈 가이드</a>, <a href="https://eastsea-kr.github.io/guides/holdem/outs.html">아웃츠 가이드</a>에 정리했어요. 직접 쳐 보며 배우려면 <a href="https://eastsea-kr.github.io/holdem/">홀덤 학습판</a>을 써 보세요.</p>
-</section>
+</details>
 <footer><a href="https://eastsea-kr.github.io/">EASTSEA 웹 도구 모음</a> · <a href="https://eastsea-kr.github.io/guides/holdem/">홀덤 가이드</a> · <a href="https://eastsea-kr.github.io/privacy.html">개인정보처리방침</a><br>확률 학습용 도구이며 실제 돈을 거는 게임에 쓰지 마세요.</footer>
 </div>
 <div class="toast" id="toast"></div>
