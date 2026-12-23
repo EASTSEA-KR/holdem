@@ -148,6 +148,29 @@
     #log{flex:1;height:auto;min-height:0}
     #secAna{min-height:0;overflow-y:auto;margin-bottom:0}
   }
+
+  /* ===== EASTSEA 도구 공통 UI 규칙 (홀덤 테마) =====
+     승률 계산기와 같은 색·모서리로 맞춤. 크기·간격·글꼴은 그대로 둔다 */
+  section,.panel,#topbar,.sg{border-color:#d0d0d0}
+  #topbar,.sg{background:#f6f6f4}
+  section,#topbar,.sg{border-radius:8px}
+  #topbar.open{border-radius:8px 8px 0 0}
+  .panel{border-radius:0 0 8px 8px}
+  button{border-radius:6px}
+  #topbar button{border-radius:0}
+  #start,.betgrid .main,#bNext{background:#111;border-color:#111;color:#fff}
+  .betgrid .sub{background:#fff;border-color:#d0d0d0}
+  .betgrid input{border-color:#d0d0d0;border-radius:6px}
+  #actToggle{background:#f6f6f4;border-color:#d0d0d0;border-radius:6px}
+  input[type=checkbox]{accent-color:#111}
+  #introBox summary{color:#111}
+  @media (max-width: 820px){
+    .tabs button{border-color:#d0d0d0;background:#fff;border-radius:0}
+    .tabs button:first-child{border-radius:8px 0 0 8px}
+    .tabs button:last-child{border-radius:0 8px 8px 0}
+    .tabs button.on{background:#111;color:#fff;border-color:#111}
+    #secAct{border-radius:0}
+  }
 </style>
 <!-- seo:start -->
 <meta property="og:type" content="website">
@@ -170,8 +193,9 @@
   <button id="tgRank">족보 보기 ◀</button>
 </div>
 <div id="setPanel" class="panel">
-  <details id="introBox"><summary>이 학습판에 대해</summary>
+  <details id="introBox"><summary>이 도구에 대해</summary>
   <p id="introTxt" style="margin:0 0 8px;line-height:1.6;font-size:13px;color:#444">텍사스 홀덤을 컴퓨터 플레이어(AI)와 연습하는 학습판입니다. 인원과 블라인드를 정하고 시작하면, 내 차례마다 <b>내 패 분석 · 코치</b>가 패의 강도와 추천 행동을 설명하고, <b>중계 · 해설</b>에서 상대의 속마음과 진행을 글로 보여 줍니다. 족보가 헷갈리면 위의 [족보 보기]를 누르세요. 실제 돈을 거는 게임이 아닌 학습용 도구입니다. · <a href="https://eastsea-kr.github.io/holdem/equity/">홀덤 승률 계산기</a> · <a href="https://eastsea-kr.github.io/guides/holdem/">홀덤 가이드</a> · <a href="https://eastsea-kr.github.io/">웹 도구 모음</a></p>
+  <p style="margin:0 0 8px;font-size:12px;color:#888"><a href="https://eastsea-kr.github.io/" style="color:#555">EASTSEA 웹 도구 모음</a> · <a href="https://eastsea-kr.github.io/guides/holdem/" style="color:#555">홀덤 가이드</a> · <a href="https://eastsea-kr.github.io/privacy.html" style="color:#555">개인정보처리방침</a><br>학습·참고용 도구이며 실제 금전이 오가는 게임에 쓰지 마세요.</p>
   </details>
   <div class="sgroups">
     <div class="sg"><b>게임</b>
