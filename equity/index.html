@@ -86,7 +86,69 @@ a{color:var(--acc)}
 
 /* ===== EASTSEA 도구 공통 UI 규칙 (홀덤 테마): 학습판과 같은 색·모서리 ===== */
 input[type=checkbox]{accent-color:#111}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hd label{font-size:13px;color:var(--dim);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.hd select.sel{padding:6px 8px}
+.tc.h,.tc.d{color:var(--red)} .fc .tc.d{color:var(--blue)} .fc .tc.c{color:var(--green)}
+/* ===== 테마 (단순 = 위의 원래 모양 그대로) ===== */
+html[data-th=navy]{color-scheme:dark;--bg:#0c1424;--pan:#162138;--pan2:#1c2a47;--me:#22345a;--ln:#2b3b5e;--ln2:#24324f;--tx:#edf2fb;--dm:#a9b7d3;--ac:#ffb072;--bar:#f58f45;--trk:#22345a;
+  --sub:#162138;--subl:#37496f;--main:#2a3d66;--mainl:#4a629a;--maint:#edf2fb;--pri:#f58f45;--pril:#f58f45;--prit:#1c0f04;--on:#2f4678;--ont:#fff;
+  --face:#fff;--fl:transparent;--b1:#fff;--b2:#2f55a0;--hf:"Do Hyeon","IBM Plex Sans KR","Malgun Gothic",sans-serif;--tr:#ff8f86;--tb:#8fb4ff;--tg:#7fd08a}
+html[data-th=burgundy]{color-scheme:dark;--bg:#1d0f14;--pan:#2a161d;--pan2:#3a1f28;--me:#43232e;--ln:#553c37;--ln2:#44292d;--tx:#f1e6dc;--dm:#c9b0aa;--ac:#e3bd83;--bar:#cfa062;--trk:#43232e;
+  --sub:#2a161d;--subl:#6a4c42;--main:#4a2733;--mainl:#8d6a50;--maint:#f1e6dc;--pri:#cfa062;--pril:#cfa062;--prit:#22120a;--on:#cfa062;--ont:#22120a;
+  --face:#fbf7f0;--fl:transparent;--b1:#f0e3cf;--b2:#7a2b3e;--hf:"Noto Serif KR","Batang",serif;--tr:#ff8f86;--tb:#9dbbff;--tg:#8ccb90}
+html[data-th=red]{color-scheme:light;--bg:#f3f3f2;--pan:#fff;--pan2:#f6f5f4;--me:#f8e6e7;--ln:#cfcccb;--ln2:#e4e1e0;--tx:#1b1a1a;--dm:#5f5b5a;--ac:#a81e2a;--bar:#a81e2a;--trk:#ebe8e7;
+  --sub:#fff;--subl:#cfcccb;--main:#eceae9;--mainl:#bcb8b7;--maint:#1b1a1a;--pri:#f3d3d5;--pril:#c9767d;--prit:#7d121c;--on:#f3d3d5;--ont:#7d121c;
+  --face:#fff;--fl:#8d8887;--b1:#fff;--b2:#a81e2a;--hf:"Hahmlet","Noto Serif KR","Batang",serif;--tr:#c62828;--tb:#1d4ed8;--tg:#2e7d32}
+html[data-th=graphite]{color-scheme:dark;--bg:#191a1c;--pan:#232527;--pan2:#2a2d30;--me:#33373a;--ln:#3a3e41;--ln2:#313437;--tx:#e9ebec;--dm:#a7adb1;--ac:#f2f3f4;--bar:#cfd3d6;--trk:#33373a;
+  --sub:#232527;--subl:#43484c;--main:#3b4044;--mainl:#575d62;--maint:#fff;--pri:#cfd3d6;--pril:#cfd3d6;--prit:#191a1c;--on:#43484d;--ont:#fff;
+  --face:#5d636b;--fl:transparent;--b1:#2b2e31;--b2:#7b8288;--hf:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;--tr:#ff8f86;--tb:#8fb4ff;--tg:#7fd08a}
+html[data-th]{--line:var(--ln);--line2:var(--ln2);--text:var(--tx);--dim:var(--dm);--faint:var(--dm);--soft:var(--pan2);--acc:var(--ac)}
+html[data-th],html[data-th] body{background-color:var(--bg);color:var(--tx)}
+html[data-th=burgundy] body{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 1px,transparent 1px 7px)}
+html[data-th] .card{background:var(--pan)}
+html[data-th] :is(h1,.card h2,.about summary,.pl-top .eq){font-family:var(--hf);color:var(--ac)}
+html[data-th] .card h2 .n,html[data-th] .card h2 .mode{font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif}
+html[data-th=navy] h1{letter-spacing:.01em}
+html[data-th=red] header.top{background-color:#a81e2a;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.13) 0 1px,transparent 1px 9px),repeating-linear-gradient(-45deg,rgba(255,255,255,.13) 0 1px,transparent 1px 9px);margin:-14px -12px 0;padding:14px 12px 12px}
+html[data-th=red] header.top :is(h1,p,label,.hd label){color:#fff}
+html[data-th] :is(.seg button,.x,.btn,select.sel){background:var(--sub);color:var(--tx);border-color:var(--subl)}
+html[data-th] .seg{border-color:var(--subl)}
+html[data-th] .seg button{color:var(--dm)}
+html[data-th] .seg button.on{background:var(--on);color:var(--ont)}
+html[data-th] .btn.pri{background:var(--main);color:var(--maint);border-color:var(--mainl)}
+html[data-th] :is(input[type=checkbox],input[type=range]){accent-color:var(--bar)}
+html[data-th] .kv input{background:var(--sub);color:var(--tx)}
+html[data-th] .grid span{color:var(--dm)} html[data-th] .grid span.in{background:var(--bar);color:var(--bg)}
+html[data-th] .bar{background:var(--trk)} html[data-th] .bar .w{background:var(--bar)} html[data-th] .bar .t{background:var(--dm)}
+html[data-th] .cat .b{background:var(--trk)} html[data-th] .cat .b i{background:var(--bar)}
+html[data-th] .prog i{background:var(--bar)}
+html[data-th] .toast{background:var(--tx);color:var(--bg)}
+html[data-th] .tc:is(.h,.d){color:var(--tr)} html[data-th] .fc .tc.d{color:var(--tb)} html[data-th] .fc .tc.c{color:var(--tg)}
+html[data-th] .pc:not(.empty){background:var(--face);border-color:var(--fl);color:#17120f}
+html[data-th] .pc:not(.empty):is(.h,.d){color:#c62828}
+html[data-th] .fc .pc:not(.empty).d{color:#1d4ed8} html[data-th] .fc .pc:not(.empty).c{color:#2e7d32}
+html[data-th] .pc.empty{border-color:var(--dm);color:var(--dm)}
+html[data-th] .pc.active{outline-color:var(--bar)}
+html[data-th] .pc.used{opacity:.24}
+html[data-th=graphite] .pc:not(.empty),html[data-th=graphite] .fc .pc:not(.empty):is(.d,.c){color:#fff}
+html[data-th=graphite] .pc:not(.empty):is(.h,.d){background:#b8322a;color:#fff}
+html[data-th=graphite] .fc .pc:not(.empty).d{background:#2f5fc4} html[data-th=graphite] .fc .pc:not(.empty).c{background:#2c7a45}
+html[data-th]:not([data-th=red]) .nx.up{background:#1f3d2b;border-color:#3f7a55} html[data-th]:not([data-th=red]) .nx.dn{background:#4a2226;border-color:#8a474d}
 </style>
+<script>
+/* 테마: 그리기 전에 먼저 적용 (학습판·승률 계산기가 같은 값을 씀) */
+var HOLDEM_THEMES={navy:'Do+Hyeon',burgundy:'Noto+Serif+KR:wght@700',red:'Hahmlet:wght@700',graphite:'',plain:''};
+function holdemTheme(t){
+  if(!(t in HOLDEM_THEMES))t='navy';
+  var h=document.documentElement;
+  if(t==='plain')h.removeAttribute('data-th');else h.setAttribute('data-th',t);
+  var f=HOLDEM_THEMES[t],id='thf-'+t;
+  if(f&&!document.getElementById(id)){var l=document.createElement('link');l.id=id;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+f+'&display=swap';document.head.appendChild(l)}
+  return t;
+}
+(function(){var t='navy';try{t=localStorage.getItem('holdem.theme')||t}catch(e){}holdemTheme(t)})();
+</script>
 <!-- seo:start -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EASTSEA 웹 도구 모음">
@@ -104,8 +166,8 @@ input[type=checkbox]{accent-color:#111}
 </head>
 <body>
 <div class="wrap">
-<header>
-  <h1>홀덤 승률 계산기</h1>
+<header class="top">
+  <div class="hd"><h1>홀덤 승률 계산기</h1><label>테마 <select class="sel" id="theme"><option value="navy">토너먼트 네이비</option><option value="burgundy">버건디 라운지</option><option value="red">카드 뒷면 레드</option><option value="graphite">그래파이트</option><option value="plain">단순</option></select></label></div>
   <p>내 패와 보드, 상대를 고르면 끝까지 갔을 때 이길 확률(에퀴티)을 계산해요. 상대는 무작위, 상위 N% 범위, 특정 카드로 지정할 수 있어요.</p>
 </header>
 
@@ -412,7 +474,7 @@ function showResult(res, players, partial) {
   let h = '';
   players.forEach((p, i) => {
     const w = res.win[i] / n * 100, t = res.tie[i] / n * 100, e = res.eq[i] / n * 100;
-    const cards = p.fixed ? p.fixed.map(c => `<span style="color:${'hd'.includes(SU[c & 3]) ? 'var(--red)' : 'inherit'}">${rkLabel(c >> 2)}${SYM[SU[c & 3]]}</span>`).join(' ') : '';
+    const cards = p.fixed ? p.fixed.map(c => `<span class="tc ${SU[c & 3]}">${rkLabel(c >> 2)}${SYM[SU[c & 3]]}</span>`).join(' ') : '';
     h += `<div class="pl"><div class="pl-top"><span><b>${names[i]}</b> ${cards}</span><span class="eq">${e.toFixed(1)}%</span></div>
       <div class="bar"><i class="w" style="width:${w}%"></i><i class="t" style="width:${t}%"></i></div>
       <small>승 ${w.toFixed(1)}% · 무 ${t.toFixed(1)}%</small></div>`;
@@ -559,6 +621,9 @@ const fourKey = 'holdemEq.four';
 try { $('#four').checked = localStorage.getItem(fourKey) === '1'; } catch (e) { }
 const applyFour = () => { document.body.classList.toggle('fc', $('#four').checked); try { localStorage.setItem(fourKey, $('#four').checked ? '1' : '0'); } catch (e) { } };
 $('#four').onchange = () => { applyFour(); };
+// 테마: 두 도구가 같은 저장 값을 써서 함께 바뀜
+$('#theme').value = document.documentElement.getAttribute('data-th') || 'plain';
+$('#theme').onchange = e => { const t = holdemTheme(e.target.value); try{ localStorage.setItem('holdem.theme', t); }catch(err){} };
 applyFour();
 
 readURL(location.search);
