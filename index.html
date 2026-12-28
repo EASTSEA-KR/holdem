@@ -74,6 +74,9 @@
   .red{color:#d00}
   tr.dim .red{color:#e3a3a3}
   #log .k{color:#111}
+  /* 4색 카드: 다이아 파랑, 클럽 초록 (승률 계산기와 같은 색) */
+  body.fc .su1{color:#1d4ed8} body.fc .su2,body.fc #log .su2{color:#2e7d32}
+  body.fc tr.dim .su1{color:#a9bcf0} body.fc tr.dim .su2{color:#a9cbab}
   /* 카드 글꼴: DejaVu Sans의 트럼프 카드 문자만 잘라 내장 (Bitstream Vera/DejaVu 라이선스, 자유 배포 가능) */
   @font-face{font-family:"HoldemCards";src:url(data:font/woff;base64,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) format("woff");unicode-range:U+1F0A0-1F0FF}
   .cd{font-family:"HoldemCards","Segoe UI Symbol","Noto Sans Symbols 2","Apple Symbols","Segoe UI Emoji",sans-serif;font-size:1.7em;line-height:1;vertical-align:-0.12em}
@@ -158,7 +161,8 @@
   .panel{border-radius:0 0 8px 8px}
   button{border-radius:6px}
   #topbar button{border-radius:0}
-  #start,.betgrid .main,#bNext{background:#111;border-color:#111;color:#fff}
+  #start,.betgrid .main,#bNext{background:#dededb;border-color:#b4b4b0;color:#111}
+  #start:hover,.betgrid .main:not(:disabled):hover,#bNext:hover{background:#d2d2ce}
   .betgrid .sub{background:#fff;border-color:#d0d0d0}
   .betgrid input{border-color:#d0d0d0;border-radius:6px}
   #actToggle{background:#f6f6f4;border-color:#d0d0d0;border-radius:6px}
@@ -168,10 +172,89 @@
     .tabs button{border-color:#d0d0d0;background:#fff;border-radius:0}
     .tabs button:first-child{border-radius:8px 0 0 8px}
     .tabs button:last-child{border-radius:0 8px 8px 0}
-    .tabs button.on{background:#111;color:#fff;border-color:#111}
+    .tabs button.on{background:#dededb;color:#111;border-color:#b4b4b0}
     #secAct{border-radius:0}
   }
+  /* ===== 테마 (단순 = 위의 원래 모양 그대로). 색·제목 글꼴·카드 바탕만 바꾸고 크기와 간격은 건드리지 않는다 ===== */
+  html[data-th=navy]{color-scheme:dark;--bg:#0c1424;--pan:#162138;--pan2:#1c2a47;--me:#22345a;--ln:#2b3b5e;--ln2:#24324f;--tx:#edf2fb;--dm:#a9b7d3;--ac:#ffb072;--bar:#f58f45;--trk:#22345a;
+    --sub:#162138;--subl:#37496f;--main:#2a3d66;--mainl:#4a629a;--maint:#edf2fb;--pri:#f58f45;--pril:#f58f45;--prit:#1c0f04;--on:#2f4678;--ont:#fff;
+    --face:#fff;--fl:transparent;--b1:#fff;--b2:#2f55a0;--tr:#ff8f86;--tb:#8fb4ff;--tg:#7fd08a}
+  html[data-th=burgundy]{color-scheme:dark;--bg:#1d0f14;--pan:#2a161d;--pan2:#3a1f28;--me:#43232e;--ln:#553c37;--ln2:#44292d;--tx:#f1e6dc;--dm:#c9b0aa;--ac:#e3bd83;--bar:#cfa062;--trk:#43232e;
+    --sub:#2a161d;--subl:#6a4c42;--main:#4a2733;--mainl:#8d6a50;--maint:#f1e6dc;--pri:#cfa062;--pril:#cfa062;--prit:#22120a;--on:#cfa062;--ont:#22120a;
+    --face:#fbf7f0;--fl:transparent;--b1:#f0e3cf;--b2:#7a2b3e;--tr:#ff8f86;--tb:#9dbbff;--tg:#8ccb90}
+  html[data-th=red]{color-scheme:light;--bg:#f3f3f2;--pan:#fff;--pan2:#f6f5f4;--me:#f8e6e7;--ln:#cfcccb;--ln2:#e4e1e0;--tx:#1b1a1a;--dm:#5f5b5a;--ac:#a81e2a;--bar:#a81e2a;--trk:#ebe8e7;
+    --sub:#fff;--subl:#cfcccb;--main:#eceae9;--mainl:#bcb8b7;--maint:#1b1a1a;--pri:#f3d3d5;--pril:#c9767d;--prit:#7d121c;--on:#f3d3d5;--ont:#7d121c;
+    --face:#fff;--fl:#8d8887;--b1:#fff;--b2:#a81e2a;--tr:#c62828;--tb:#1d4ed8;--tg:#2e7d32}
+  html[data-th=graphite]{color-scheme:dark;--bg:#191a1c;--pan:#232527;--pan2:#2a2d30;--me:#33373a;--ln:#3a3e41;--ln2:#313437;--tx:#e9ebec;--dm:#a7adb1;--ac:#f2f3f4;--bar:#cfd3d6;--trk:#33373a;
+    --sub:#232527;--subl:#43484c;--main:#3b4044;--mainl:#575d62;--maint:#fff;--pri:#cfd3d6;--pril:#cfd3d6;--prit:#191a1c;--on:#43484d;--ont:#fff;
+    --face:#5d636b;--fl:transparent;--b1:#2b2e31;--b2:#7b8288;--tr:#ff8f86;--tb:#8fb4ff;--tg:#7fd08a}
+  html[data-th] body{background-color:var(--bg);color:var(--tx)}
+  html[data-th=burgundy] body{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 1px,transparent 1px 7px)}
+  html[data-th] :is(section,.panel,#topbar,.sg){border-color:var(--ln)}
+  html[data-th] :is(section,.panel,#topbar){background-color:var(--pan)}
+  html[data-th] .sg{background:var(--pan2)}
+  html[data-th] :is(h3,.sg>b){color:var(--ac)}
+  html[data-th] #topbar button{color:var(--ac)}
+  html[data-th=red] #topbar{background-color:#a81e2a;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.13) 0 1px,transparent 1px 9px),repeating-linear-gradient(-45deg,rgba(255,255,255,.13) 0 1px,transparent 1px 9px);border-color:#a81e2a}
+  html[data-th=red] #topbar button{color:#fff}
+  html[data-th] :is(input:not([type=checkbox]),select){background:var(--sub);color:var(--tx);border:1px solid var(--subl);border-radius:4px}
+  html[data-th] input[type=checkbox]{accent-color:var(--bar)}
+  html[data-th] :is(td,th){border-color:var(--ln2)}
+  html[data-th] th{color:var(--dm)}
+  html[data-th] tr.act td{background:var(--me)}
+  html[data-th] tr.act td:first-child{color:var(--ac)}
+  html[data-th] tr.dim td{color:var(--dm)}
+  html[data-th] :is(.sys,.handend,.why,.secret,.rev){color:var(--dm)}
+  html[data-th] #info{color:var(--dm)}
+  html[data-th] .win{color:var(--ac)}
+  html[data-th] .street{border-top-color:var(--subl)}
+  html[data-th] .handend{border-bottom-color:var(--subl)}
+  html[data-th] .blind{border-color:var(--subl)}
+  html[data-th] .game{background:var(--on);color:var(--ont)}
+  html[data-th] #ana b{color:var(--ac)}
+  html[data-th] #introBox summary{color:var(--ac)}
+  html[data-th] #introBox :is(p,a){color:var(--dm) !important}
+  html[data-th] #introBox :is(h1,p b){color:var(--tx)}
+  html[data-th] .betgrid .sub,html[data-th] .betgrid input{background:var(--sub);border-color:var(--subl);color:var(--tx);border-radius:6px}
+  html[data-th] :is(.betgrid .main,#bNext){background:var(--main);border-color:var(--mainl);color:var(--maint)}
+  html[data-th] :is(#start,#bCall.main){background:var(--pri);border-color:var(--pril);color:var(--prit)}
+  html[data-th] :is(#start,.betgrid .main:not(:disabled),#bNext):hover{filter:brightness(1.06)}
+  html[data-th] #actToggle{background:var(--pan2);border-color:var(--ln);color:var(--tx)}
+  html[data-th] #board .empty{color:var(--dm)}
+  html[data-th=navy] #secBoard{background-image:repeating-linear-gradient(90deg,#f58f45 0 16px,#fff 16px 24px);background-size:100% 3px;background-repeat:no-repeat}
+  /* 글자로 쓰는 무늬 색 (특수문자·흑백문자) */
+  html[data-th] :is(.k,#log .k){color:inherit}
+  html[data-th] :is(.red,tr.dim .red){color:var(--tr)}
+  html[data-th] body.fc .su1{color:var(--tb)} html[data-th] body.fc :is(.su2,#log .su2){color:var(--tg)}
+  /* 그림 카드: 글꼴 외곽선 안쪽에 카드 바탕을 깐다 (기준선에 맞추고 여백으로 상쇄해 자리는 차지하지 않음) */
+  html[data-th] .cd{position:relative;z-index:0;white-space:nowrap;--cb:var(--face)}
+  html[data-th] .cd::before{content:"";display:inline-block;position:relative;z-index:-1;left:.112em;top:.226em;width:.8em;height:1.14em;margin:-1.14em -.8em 0 0;border-radius:.09em;background:var(--cb)}
+  html[data-th] :is(#log .cd.k,.cd.k){color:#17120f}
+  html[data-th] :is(.cd.red,tr.dim .cd.red){color:#c62828}
+  html[data-th] body.fc .cd.su1{color:#1d4ed8} html[data-th] body.fc :is(.cd.su2,#log .cd.su2){color:#2e7d32}
+  html[data-th] :is(.cd.bk,#log .cd.bk){color:var(--b2);--cb:var(--b1)}
+  html[data-th] tr.dim .cd{opacity:.42}
+  html[data-th=graphite] :is(.cd.k,#log .cd.k,.cd.red,tr.dim .cd.red){color:#fff}
+  html[data-th=graphite] body.fc :is(.cd.su1,.cd.su2,#log .cd.su2){color:#fff}
+  html[data-th=graphite] .cd.red{--cb:#b8322a}
+  html[data-th=graphite] body.fc .cd.su1{--cb:#2f5fc4} html[data-th=graphite] body.fc .cd.su2{--cb:#2c7a45}
+  html[data-th=graphite] :is(.cd.bk,#log .cd.bk){color:var(--b2);--cb:var(--b1)}
+  @media (max-width: 820px){
+    html[data-th] .tabs button{background:var(--pan);color:var(--dm);border-color:var(--ln)}
+    html[data-th] .tabs button.on{background:var(--on);color:var(--ont);border-color:var(--ln)}
+    html[data-th] #secAct{border-top-color:var(--subl);background:var(--bg)}
+  }
 </style>
+<script>
+/* 테마: 그리기 전에 먼저 적용 (학습판·승률 계산기가 같은 값을 씀) */
+function holdemTheme(t){
+  if(!/^(navy|burgundy|red|graphite|plain)$/.test(t))t='navy';
+  var h=document.documentElement;
+  if(t==='plain')h.removeAttribute('data-th');else h.setAttribute('data-th',t);
+  return t;
+}
+(function(){var t='navy';try{t=localStorage.getItem('holdem.theme')||t}catch(e){}holdemTheme(t)})();
+</script>
 <!-- seo:start -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EASTSEA 웹 도구 모음">
@@ -194,6 +277,7 @@
 </div>
 <div id="setPanel" class="panel">
   <details id="introBox"><summary>이 도구에 대해</summary>
+  <h1 style="font-size:15px;margin:4px 0 6px">텍사스 홀덤 학습판</h1>
   <p id="introTxt" style="margin:0 0 8px;line-height:1.6;font-size:13px;color:#444">텍사스 홀덤을 컴퓨터 플레이어(AI)와 연습하는 학습판입니다. 인원과 블라인드를 정하고 시작하면, 내 차례마다 <b>내 패 분석 · 코치</b>가 패의 강도와 추천 행동을 설명하고, <b>중계 · 해설</b>에서 상대의 속마음과 진행을 글로 보여 줍니다. 족보가 헷갈리면 위의 [족보 보기]를 누르세요. 실제 돈을 거는 게임이 아닌 학습용 도구입니다. · <a href="https://eastsea-kr.github.io/holdem/equity/">홀덤 승률 계산기</a> · <a href="https://eastsea-kr.github.io/guides/holdem/">홀덤 가이드</a> · <a href="https://eastsea-kr.github.io/">웹 도구 모음</a></p>
   <p style="margin:0 0 8px;font-size:12px;color:#888"><a href="https://eastsea-kr.github.io/" style="color:#555">EASTSEA 웹 도구 모음</a> · <a href="https://eastsea-kr.github.io/guides/holdem/" style="color:#555">홀덤 가이드</a> · <a href="https://eastsea-kr.github.io/privacy.html" style="color:#555">개인정보처리방침</a><br>학습·참고용 도구이며 실제 금전이 오가는 게임에 쓰지 마세요.</p>
   </details>
@@ -214,7 +298,9 @@
       <label>AI 강도 <select id="aiLv"><option value="1">입문</option><option value="2">초급</option><option value="3" selected>중급</option><option value="4">고급</option><option value="5">고수</option></select></label>
     </div>
     <div class="sg"><b>화면</b>
+      <label>테마 <select id="theme"><option value="navy">토너먼트 네이비</option><option value="burgundy">버건디 라운지</option><option value="red">카드 뒷면 레드</option><option value="graphite">그래파이트</option><option value="plain">단순</option></select></label>
       <label>카드UI <select id="view"><option value="text">흑백문자</option><option value="symbol">특수문자</option><option value="card" selected>그림문자</option></select></label>
+      <label title="다이아는 파랑, 클럽은 초록으로 보여 무늬를 구분하기 쉽게 합니다"><input id="four" type="checkbox"> 4색 카드</label>
       <label>로그 <select id="logMode"><option value="hand" selected>단판</option><option value="all">전체</option></select></label>
     </div>
   </div>
@@ -270,12 +356,12 @@ const SYM = ['♠','♦','♣','♥'];
 const UNI_BASE = [0x1F0A0, 0x1F0C0, 0x1F0D0, 0x1F0B0]; // S, D, C, H
 let VIEW = 'symbol';
 function fmtCard(c){
-  if (c === 'b') return VIEW === 'card' ? '<span class="cd">\u{1F0A0}</span>' : '??';
+  if (c === 'b') return VIEW === 'card' ? '<span class="cd bk">\u{1F0A0}</span>' : '??';
   c = +c; const r = c >> 2, s = c & 3, red = s === 1 || s === 3;
-  if (VIEW === 'symbol') return `<span class="${red ? 'red' : 'k'}">${SYM[s]}${rn(r)}</span>`;
+  if (VIEW === 'symbol') return `<span class="${red ? 'red' : 'k'} su${s}">${SYM[s]}${rn(r)}</span>`;
   if (VIEW === 'card'){
     const off = r === 14 ? 1 : r === 11 ? 11 : r === 12 ? 13 : r === 13 ? 14 : r;
-    return `<span class="cd ${red ? 'red' : 'k'}" title="${SUITS[s]}${rn(r)}">${String.fromCodePoint(UNI_BASE[s] + off)}</span>`;
+    return `<span class="cd ${red ? 'red' : 'k'} su${s}" title="${SUITS[s]}${rn(r)}">${String.fromCodePoint(UNI_BASE[s] + off)}</span>`;
   }
   return `<span class="k">${SUITS[s]}${rn(r)}</span>`;
 }
@@ -1056,6 +1142,15 @@ $('setPanel').addEventListener('change', saveSettings);
 $('start').addEventListener('click', saveSettings);
 loadSettings();
 VIEW = $('view').value;
+// 4색 카드: 승률 계산기와 같은 저장 값을 써서 한쪽에서 켜면 다른 쪽도 켜짐
+const FOUR_KEY = 'holdemEq.four';
+try{ $('four').checked = localStorage.getItem(FOUR_KEY) === '1'; }catch(e){}
+const applyFour = () => document.body.classList.toggle('fc', $('four').checked);
+$('four').onchange = () => { applyFour(); try{ localStorage.setItem(FOUR_KEY, $('four').checked ? '1' : '0'); }catch(e){} };
+applyFour();
+// 테마: 두 도구가 같은 저장 값을 써서 함께 바뀜
+$('theme').value = document.documentElement.getAttribute('data-th') || 'plain';
+$('theme').onchange = e => { const t = holdemTheme(e.target.value); try{ localStorage.setItem('holdem.theme', t); }catch(err){} };
 // 탭별 스크롤 위치를 기억했다가 복원 (숨겨진 상자는 위치를 잃어버리므로)
 const tabState = {ana: {top: 0}, log: {top: 0, atBottom: true}};
 let curTab = 'ana';
