@@ -24,10 +24,11 @@
   #topbar.open{margin-bottom:0}
   #learnLbl{display:flex;align-items:center;gap:4px;font-weight:bold;white-space:nowrap;cursor:pointer}
   #topbar{align-items:center}
+  #tgRank{margin-left:auto!important} #tgView{margin-left:8px!important}
   #topbar button{background:none;border:0;font-weight:bold;padding:4px 5px;margin:0;cursor:pointer;font-size:14px}
   .panel{border:1px solid #999;border-top:0;padding:4px;margin-bottom:4px}
-  #setPanel{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
-  #setPanel label{white-space:nowrap}
+  #setPanel,#viewPanel{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+  #setPanel label,#viewPanel label{white-space:nowrap}
   .sgroups{display:flex;flex-wrap:wrap;gap:4px}
   .sg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:3px 6px;border:1px solid #ccc;background:#fafafa}
   .sg > b{font-size:12px;color:#555}
@@ -47,6 +48,7 @@
   .tblwrap{overflow-x:auto}
   table{border-collapse:collapse;width:100%;table-layout:fixed}
   td,th{overflow:hidden;text-overflow:ellipsis}
+  td:first-child{padding-left:2px;padding-right:2px;text-overflow:clip}
   td.sd{white-space:normal;word-break:keep-all}
   td small{font-size:.85em;color:inherit;opacity:.8}
   td,th{border:1px solid #bbb;padding:2px 6px;text-align:left;white-space:nowrap}
@@ -212,6 +214,7 @@
   html[data-th] .blind{border-color:var(--subl)}
   html[data-th] .game{background:var(--on);color:var(--ont)}
   html[data-th] #ana b{color:var(--ac)}
+  html[data-th] #ana b .k:not(.cd):not(.su2){color:var(--tx)}
   html[data-th] #introBox summary{color:var(--ac)}
   html[data-th] #introBox :is(p,a){color:var(--dm) !important}
   html[data-th] #introBox :is(h1,p b){color:var(--tx)}
@@ -272,20 +275,20 @@ function holdemTheme(t){
 </head>
 <body>
 <div id="topbar" class="open">
-  <button id="tgSet">▼ 게임 설정</button>
-  <button id="tgRank">족보 보기 ◀</button>
+  <button id="tgSet" aria-expanded="true">▼ 게임 설정</button>
+  <button id="tgView" aria-expanded="false">▶ 화면 설정</button>
+  <button id="tgRank" aria-expanded="false">족보 보기 ◀</button>
 </div>
 <div id="setPanel" class="panel">
   <details id="introBox"><summary>이 도구에 대해</summary>
   <h1 style="font-size:15px;margin:4px 0 6px">텍사스 홀덤 학습판</h1>
-  <p id="introTxt" style="margin:0 0 8px;line-height:1.6;font-size:13px;color:#444">텍사스 홀덤을 컴퓨터 플레이어(AI)와 연습하는 학습판입니다. 인원과 블라인드를 정하고 시작하면, 내 차례마다 <b>내 패 분석 · 코치</b>가 패의 강도와 추천 행동을 설명하고, <b>중계 · 해설</b>에서 상대의 속마음과 진행을 글로 보여 줍니다. 족보가 헷갈리면 위의 [족보 보기]를 누르세요. 실제 돈을 거는 게임이 아닌 학습용 도구입니다. · <a href="https://eastsea-kr.github.io/holdem/equity/">홀덤 승률 계산기</a> · <a href="https://eastsea-kr.github.io/guides/holdem/">홀덤 가이드</a> · <a href="https://eastsea-kr.github.io/">웹 도구 모음</a></p>
-  <p style="margin:0 0 8px;font-size:12px;color:#888"><a href="https://eastsea-kr.github.io/" style="color:#555">EASTSEA 웹 도구 모음</a> · <a href="https://eastsea-kr.github.io/guides/holdem/" style="color:#555">홀덤 가이드</a> · <a href="https://eastsea-kr.github.io/privacy.html" style="color:#555">개인정보처리방침</a><br>학습·참고용 도구이며 실제 금전이 오가는 게임에 쓰지 마세요.</p>
+  <p id="introTxt" style="margin:0 0 8px;line-height:1.6;font-size:13px;color:#444">텍사스 홀덤을 컴퓨터 플레이어(AI)와 연습하는 학습판입니다. 인원과 블라인드를 정하고 시작하면, 내 차례마다 <b>내 패 분석 · 코치</b>가 패의 강도와 추천 행동을 설명하고, <b>중계 · 해설</b>에서 상대의 속마음과 진행을 글로 보여 줍니다. 족보가 헷갈리면 위의 [족보 보기]를 누르세요. 실제 돈을 거는 게임이 아닌 학습용 도구입니다. <a href="https://eastsea-kr.github.io/guides/holdem/how-to-use.html">화면별 사용법 보기</a></p>
+  <p style="margin:0 0 8px;font-size:12px;color:#888"><a href="https://eastsea-kr.github.io/holdem/equity/" style="color:#555">홀덤 승률 계산기</a> · <a href="https://eastsea-kr.github.io/" style="color:#555">EASTSEA 웹 도구 모음</a> · <a href="https://eastsea-kr.github.io/guides/holdem/" style="color:#555">홀덤 가이드</a> · <a href="https://eastsea-kr.github.io/privacy.html" style="color:#555">개인정보처리방침</a><br>학습·참고용 도구이며 실제 금전이 오가는 게임에 쓰지 마세요.</p>
   </details>
   <div class="sgroups">
     <div class="sg"><b>게임</b>
       <label>인원 <select id="n"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></label>
       <label>시작 칩 <input id="chips" type="number" value="2500" min="10"></label>
-      <label>속도 <select id="speed"><option value="300">빠름</option><option value="900" selected>보통</option><option value="1800">느림</option></select></label>
     </div>
     <div class="sg"><b>블라인드</b>
       <label>SB <input id="sb" type="number" value="1" min="1"></label>
@@ -297,15 +300,21 @@ function holdemTheme(t){
       <label>코치 강도 <select id="coachLv"><option value="1">안전</option><option value="2">신중</option><option value="3" selected>표준</option><option value="4">적극</option><option value="5">공격</option></select></label>
       <label>AI 강도 <select id="aiLv"><option value="1">입문</option><option value="2">초급</option><option value="3" selected>중급</option><option value="4">고급</option><option value="5">고수</option></select></label>
     </div>
-    <div class="sg"><b>화면</b>
+  </div>
+  <label id="keepLbl"><input id="keepSet" type="checkbox"> 다음에도 이 게임 설정 사용하기</label>
+  <button id="start">새 게임 시작</button>
+</div>
+<div id="viewPanel" class="panel" style="display:none">
+  <div class="sgroups">
+    <div class="sg">
       <label>테마 <select id="theme"><option value="navy">토너먼트 네이비</option><option value="burgundy">버건디 라운지</option><option value="red">카드 뒷면 레드</option><option value="graphite">그래파이트</option><option value="plain">단순</option></select></label>
-      <label>카드UI <select id="view"><option value="text">흑백문자</option><option value="symbol">특수문자</option><option value="card" selected>그림문자</option></select></label>
-      <label title="다이아는 파랑, 클럽은 초록으로 보여 무늬를 구분하기 쉽게 합니다"><input id="four" type="checkbox"> 4색 카드</label>
-      <label>로그 <select id="logMode"><option value="hand" selected>단판</option><option value="all">전체</option></select></label>
+      <label>카드 모양 <select id="view"><option value="card" selected>카드 그림</option><option value="symbol">기호 ♠3</option><option value="text">글자 S3</option></select></label>
+      <label title="다이아는 파랑, 클럽은 초록으로 보여 무늬를 구분하기 쉽게 합니다. 글자 S3 모양에는 적용되지 않습니다"><input id="four" type="checkbox" checked> 4색 카드</label>
+      <label>해설 기록 <select id="logMode"><option value="hand" selected>이번 판</option><option value="all">전체</option></select></label>
+      <label>진행 속도 <select id="speed"><option value="300">빠름</option><option value="900" selected>보통</option><option value="1800">느림</option></select></label>
     </div>
   </div>
-  <label id="keepLbl"><input id="keepSet" type="checkbox"> 다음에도 이 설정 사용하기</label>
-  <button id="start">새 게임 시작</button>
+  <div class="sys">게임 중에도 바로 바뀌고, 다음에 열 때도 그대로입니다.</div>
 </div>
 <div id="rankPanel" class="panel" style="display:none"><pre id="rankText"></pre></div>
 
@@ -1115,8 +1124,20 @@ function quick(kind){
 $('start').onclick = newGame;
 $('logMode').onchange = refreshLog;
 $('view').onchange = () => { VIEW = $('view').value; rerenderAll(); };
-// 설정 저장/복원: "다음에도 이 설정 사용하기"
-const PREF_IDS = ['n','chips','sb','bb','sbInc','incCycle','speed','coachLv','aiLv','view','logMode'];
+$('speed').onchange = () => { if (SET) SET.delay = +$('speed').value; };   // 게임 중에도 바로 적용
+// 게임 설정 저장/복원: "다음에도 이 게임 설정 사용하기"
+const PREF_IDS = ['n','chips','sb','bb','sbInc','incCycle','coachLv','aiLv'];
+// 화면 설정은 바꾸는 즉시 항상 저장
+const VIEW_IDS = ['view','logMode','speed'], VIEW_KEY = 'holdem.view';
+function putValues(ids, o){
+  ids.forEach(id => {
+    if (o[id] == null) return;
+    const el = $(id), d = el.value;
+    el.value = o[id];
+    if (el.value !== String(o[id])) el.value = d;   // 목록에 없는 값이면 기본값 유지
+  });
+}
+function saveView(){ try{ const o = {}; VIEW_IDS.forEach(id => o[id] = $(id).value); localStorage.setItem(VIEW_KEY, JSON.stringify(o)); }catch(e){} }
 function saveSettings(){
   try{
     if ($('keepSet').checked){
@@ -1129,22 +1150,19 @@ function loadSettings(){
   try{
     const o = JSON.parse(localStorage.getItem('holdemSettings') || 'null');
     if (!o) return;
-    PREF_IDS.forEach(id => {
-      if (o[id] == null) return;
-      const el = $(id), d = el.value;
-      el.value = o[id];
-      if (el.value !== String(o[id])) el.value = d;   // 목록에 없는 값이면 기본값 유지
-    });
+    putValues(PREF_IDS, o); putValues(VIEW_IDS, o);   // 예전에는 화면 설정도 여기에 함께 저장했음
     $('keepSet').checked = true;
   }catch(e){}
 }
 $('setPanel').addEventListener('change', saveSettings);
 $('start').addEventListener('click', saveSettings);
 loadSettings();
+try{ const v = JSON.parse(localStorage.getItem(VIEW_KEY) || 'null'); if (v) putValues(VIEW_IDS, v); else if ($('keepSet').checked) saveView(); }catch(e){}
+VIEW_IDS.forEach(id => $(id).addEventListener('change', saveView));
 VIEW = $('view').value;
 // 4색 카드: 승률 계산기와 같은 저장 값을 써서 한쪽에서 켜면 다른 쪽도 켜짐
-const FOUR_KEY = 'holdemEq.four';
-try{ $('four').checked = localStorage.getItem(FOUR_KEY) === '1'; }catch(e){}
+const FOUR_KEY = 'holdem.four';   // 기본은 켜짐
+try{ $('four').checked = localStorage.getItem(FOUR_KEY) !== '0'; }catch(e){}
 const applyFour = () => document.body.classList.toggle('fc', $('four').checked);
 $('four').onchange = () => { applyFour(); try{ localStorage.setItem(FOUR_KEY, $('four').checked ? '1' : '0'); }catch(e){} };
 applyFour();
@@ -1173,13 +1191,16 @@ function tab(which){
 let openP = 'set';
 function openPanel(w){
   openP = w;
-  $('setPanel').style.display = w === 'set' ? '' : 'none';
-  $('rankPanel').style.display = w === 'rank' ? '' : 'none';
+  [['set','setPanel','tgSet'],['view','viewPanel','tgView'],['rank','rankPanel','tgRank']].forEach(([k, p, b]) => {
+    $(p).style.display = w === k ? '' : 'none'; $(b).setAttribute('aria-expanded', w === k);
+  });
   $('tgSet').textContent = (w === 'set' ? '▼' : '▶') + ' 게임 설정';
+  $('tgView').textContent = (w === 'view' ? '▼' : '▶') + ' 화면 설정';
   $('tgRank').textContent = '족보 보기 ' + (w === 'rank' ? '▼' : '◀');
   $('topbar').classList.toggle('open', !!w);
 }
 $('tgSet').onclick = () => openPanel(openP === 'set' ? null : 'set');
+$('tgView').onclick = () => openPanel(openP === 'view' ? null : 'view');
 $('tgRank').onclick = () => openPanel(openP === 'rank' ? null : 'rank');
 function showNext(v){ $('bNext').style.display = v ? '' : 'none'; $('betgrid').style.display = v ? 'none' : ''; }
 // 베팅 패널 접기/펼치기 — 탭마다 따로 기억
