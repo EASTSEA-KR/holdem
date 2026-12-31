@@ -187,7 +187,7 @@ function holdemTheme(t){
     <button class="btn" id="clear">모두 지우기</button>
     <button class="btn" id="share">링크 복사</button>
     <select class="sel" id="ex"><option value="">예시 불러오기</option></select>
-    <label class="btn" style="cursor:pointer"><input type="checkbox" id="four" style="margin:0"> 4색 카드</label>
+    <label class="btn" style="cursor:pointer"><input type="checkbox" id="four" checked style="margin:0"> 4색 카드</label>
   </div>
 </section>
 
@@ -219,7 +219,7 @@ function holdemTheme(t){
   <p>경우의 수가 적으면 남은 카드를 전부 세어 <b>정확한 값</b>을, 많으면 무작위로 수만 번 돌려 보는 <b>시뮬레이션</b>으로 계산해요. 시뮬레이션은 결과 옆에 오차 범위를 함께 보여 줘요. 범위의 "상위 N%"는 1,326가지 시작 핸드 조합을 무작위 상대 한 명에 대한 승률 순으로 줄 세운 기준이에요.</p>
   <p>승률이 무엇이고 어떻게 쓰는지는 <a href="https://eastsea-kr.github.io/guides/holdem/equity.html">승률(에퀴티) 가이드</a>, <a href="https://eastsea-kr.github.io/guides/holdem/pot-odds.html">팟오즈 가이드</a>, <a href="https://eastsea-kr.github.io/guides/holdem/outs.html">아웃츠 가이드</a>에 정리했어요. 직접 쳐 보며 배우려면 <a href="https://eastsea-kr.github.io/holdem/">홀덤 학습판</a>을 써 보세요.</p>
 </details>
-<footer><a href="https://eastsea-kr.github.io/">EASTSEA 웹 도구 모음</a> · <a href="https://eastsea-kr.github.io/guides/holdem/">홀덤 가이드</a> · <a href="https://eastsea-kr.github.io/privacy.html">개인정보처리방침</a><br>확률 학습용 도구이며 실제 돈을 거는 게임에 쓰지 마세요.</footer>
+<footer><a href="https://eastsea-kr.github.io/holdem/">홀덤 학습판</a> · <a href="https://eastsea-kr.github.io/">EASTSEA 웹 도구 모음</a> · <a href="https://eastsea-kr.github.io/guides/holdem/">홀덤 가이드</a> · <a href="https://eastsea-kr.github.io/privacy.html">개인정보처리방침</a><br>확률 학습용 도구이며 실제 돈을 거는 게임에 쓰지 마세요.</footer>
 </div>
 <div class="toast" id="toast"></div>
 <script>
@@ -617,10 +617,10 @@ const EX = [
 ];
 EX.forEach(([n], i) => $('#ex').insertAdjacentHTML('beforeend', `<option value="${i}">${n}</option>`));
 $('#ex').onchange = e => { const x = EX[+e.target.value]; e.target.value = ''; if (!x) return; readURL(x[1]); render(); recalc(); };
-const fourKey = 'holdemEq.four';
-try { $('#four').checked = localStorage.getItem(fourKey) === '1'; } catch (e) { }
-const applyFour = () => { document.body.classList.toggle('fc', $('#four').checked); try { localStorage.setItem(fourKey, $('#four').checked ? '1' : '0'); } catch (e) { } };
-$('#four').onchange = () => { applyFour(); };
+const fourKey = 'holdem.four';   // 학습판과 함께 쓰는 값, 기본은 켜짐
+try { $('#four').checked = localStorage.getItem(fourKey) !== '0'; } catch (e) { }
+const applyFour = () => document.body.classList.toggle('fc', $('#four').checked);
+$('#four').onchange = () => { applyFour(); try { localStorage.setItem(fourKey, $('#four').checked ? '1' : '0'); } catch (e) { } };
 // 테마: 두 도구가 같은 저장 값을 써서 함께 바뀜
 $('#theme').value = document.documentElement.getAttribute('data-th') || 'plain';
 $('#theme').onchange = e => { const t = holdemTheme(e.target.value); try{ localStorage.setItem('holdem.theme', t); }catch(err){} };
